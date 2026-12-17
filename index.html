@@ -32,9 +32,7 @@
       --shadow: 0 2px 10px rgba(24, 32, 44, 0.05);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -53,6 +51,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      transform-origin: top center;
     }
 
     /* 頂部列 */
@@ -119,6 +118,11 @@
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 700;
+      background: var(--accent-teal-bg);
+      color: var(--accent-teal-text);
+    }
+
+    .status-pill.local {
       background: var(--surface-subtle);
       color: var(--muted);
     }
@@ -146,23 +150,15 @@
       transition: background 0.15s, border-color 0.15s, transform 0.1s;
     }
 
-    button:hover {
-      background: var(--surface-subtle);
-    }
-
-    button:active {
-      transform: scale(0.99);
-    }
+    button:hover { background: var(--surface-subtle); }
+    button:active { transform: scale(0.99); }
 
     button.primary {
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
     }
-
-    button.primary:hover {
-      background: var(--primary-hover);
-    }
+    button.primary:hover { background: var(--primary-hover); }
 
     button.danger-soft {
       background: var(--danger-soft);
@@ -171,10 +167,7 @@
       padding: 4px 10px;
       font-size: 0.8rem;
     }
-
-    button.danger-soft:hover {
-      background: #fee4e2;
-    }
+    button.danger-soft:hover { background: #fee4e2; }
 
     .zoom-group {
       display: inline-flex;
@@ -189,69 +182,46 @@
       font-weight: 600;
     }
 
-    .zoom-group button {
-      padding: 3px 8px;
-      font-size: 0.8rem;
-    }
-
-    /* 更多／檔案下拉選單 */
     .more-menu-wrap {
       position: relative;
-      display: inline-block;
     }
 
     .more-menu-dropdown {
       position: absolute;
       right: 0;
       top: calc(100% + 6px);
-      min-width: 156px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
       padding: 6px;
       display: none;
       flex-direction: column;
+      min-width: 150px;
+      z-index: 50;
       gap: 4px;
-      z-index: 60;
     }
 
-    .more-menu-dropdown.open {
-      display: flex;
-    }
+    .more-menu-dropdown.open { display: flex; }
 
     .more-menu-item {
-      width: 100%;
-      text-align: left;
       border: none;
-      background: transparent;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: 6px;
       font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text);
     }
 
-    .more-menu-item:hover {
-      background: var(--surface-subtle);
-    }
+    .more-menu-item.danger-item { color: var(--danger); }
 
-    .more-menu-item.danger-item {
-      color: var(--danger);
-    }
-
-    .more-menu-item.danger-item:hover {
-      background: var(--danger-soft);
-    }
-
-    /* 頂部 4 張精簡概況卡 */
+    /* 頂部概況卡 */
     .overview-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 720px) {
       .overview-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -277,79 +247,25 @@
       background: var(--primary-soft);
     }
 
-    /* 概況卡色彩區別 */
-    .overview-card.card-type-eccentric {
-      border-top: 4px solid #4f46e5;
-      background: linear-gradient(180deg, #f5f7ff 0%, #ffffff 42%);
-    }
+    .overview-card.card-type-eccentric { border-top: 4px solid #4f46e5; background: linear-gradient(180deg, #f5f7ff 0%, #ffffff 42%); }
+    .overview-card.card-type-eccentric .overview-label { color: #3730a3; }
 
-    .overview-card.card-type-eccentric .overview-label {
-      color: #3730a3;
-    }
+    .overview-card.card-type-explosive { border-top: 4px solid #e11d48; background: linear-gradient(180deg, #fff5f7 0%, #ffffff 42%); }
+    .overview-card.card-type-explosive .overview-label { color: #be123c; }
 
-    .overview-card.card-type-explosive {
-      border-top: 4px solid #e11d48;
-      background: linear-gradient(180deg, #fff5f7 0%, #ffffff 42%);
-    }
+    .overview-card.card-type-endurance { border-top: 4px solid #16a34a; background: linear-gradient(180deg, #f2fcf5 0%, #ffffff 42%); }
+    .overview-card.card-type-endurance .overview-label { color: #15803d; }
 
-    .overview-card.card-type-explosive .overview-label {
-      color: #be123c;
-    }
+    .overview-card.card-type-total { border-top: 4px solid #2d5cf6; background: linear-gradient(180deg, #f3f6ff 0%, #ffffff 42%); }
+    .overview-card.card-type-total .overview-label { color: #1d4ed8; }
 
-    .overview-card.card-type-endurance {
-      border-top: 4px solid #16a34a;
-      background: linear-gradient(180deg, #f2fcf5 0%, #ffffff 42%);
-    }
+    .overview-card.active.card-type-eccentric { background: #e0e7ff; border-color: #4f46e5; }
+    .overview-card.active.card-type-explosive { background: #ffe4e6; border-color: #e11d48; }
+    .overview-card.active.card-type-endurance { background: #dcfce7; border-color: #16a34a; }
 
-    .overview-card.card-type-endurance .overview-label {
-      color: #15803d;
-    }
-
-    .overview-card.card-type-total {
-      border-top: 4px solid #2d5cf6;
-      background: linear-gradient(180deg, #f3f6ff 0%, #ffffff 42%);
-    }
-
-    .overview-card.card-type-total .overview-label {
-      color: #1d4ed8;
-    }
-
-    .overview-card.active.card-type-eccentric {
-      background: #e0e7ff;
-      border-color: #4f46e5;
-    }
-
-    .overview-card.active.card-type-explosive {
-      background: #ffe4e6;
-      border-color: #e11d48;
-    }
-
-    .overview-card.active.card-type-endurance {
-      background: #dcfce7;
-      border-color: #16a34a;
-    }
-
-    .overview-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .overview-count {
-      margin-top: 2px;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .overview-recent {
-      margin-top: 2px;
-      font-size: 0.76rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .overview-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .overview-count { margin-top: 2px; font-size: 1.15rem; font-weight: 800; color: var(--text); }
+    .overview-recent { margin-top: 2px; font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* 區塊卡片 */
     .card-panel {
@@ -369,16 +285,8 @@
       margin-bottom: 10px;
     }
 
-    .panel-title {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .panel-hint {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .panel-title { margin: 0; font-size: 1rem; font-weight: 700; }
+    .panel-hint { font-size: 0.8rem; color: var(--muted); }
 
     /* 依場地分區 Max 紀錄 */
     .venue-sections {
@@ -388,9 +296,7 @@
     }
 
     @media (max-width: 820px) {
-      .venue-sections {
-        grid-template-columns: 1fr;
-      }
+      .venue-sections { grid-template-columns: 1fr; }
     }
 
     .venue-box {
@@ -400,7 +306,6 @@
       background: #fcfdff;
     }
 
-    /* 場地 Max 分區色彩區別 */
     .venue-box.venue-aires {
       border-color: #fcd34d;
       border-top: 4px solid #d97706;
@@ -454,14 +359,8 @@
       transition: border-color 0.15s, background 0.15s;
     }
 
-    .max-card:hover {
-      border-color: var(--primary);
-    }
-
-    .max-card.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
+    .max-card:hover { border-color: var(--primary); }
+    .max-card.selected { border-color: var(--primary); background: var(--primary-soft); }
 
     .max-card-top {
       display: flex;
@@ -470,35 +369,12 @@
       gap: 4px;
     }
 
-    .max-ex-name {
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .max-ex-name { font-size: 0.78rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .max-val-pill { background: var(--accent-amber-bg); color: var(--accent-amber-text); font-size: 0.72rem; font-weight: 700; padding: 1px 6px; border-radius: 999px; white-space: nowrap; }
+    .max-date-text { font-size: 0.7rem; color: var(--muted); }
+    .max-empty-text { font-size: 0.7rem; color: #9aa5b4; }
 
-    .max-val-pill {
-      background: var(--accent-amber-bg);
-      color: var(--accent-amber-text);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .max-date-text {
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    .max-empty-text {
-      font-size: 0.7rem;
-      color: #9aa5b4;
-    }
-
-    /* 新增表單與篩選列 */
+    /* 左右雙欄 */
     .main-split-grid {
       display: grid;
       grid-template-columns: minmax(290px, 340px) minmax(0, 1fr);
@@ -507,28 +383,12 @@
     }
 
     @media (max-width: 900px) {
-      .main-split-grid {
-        grid-template-columns: 1fr;
-      }
+      .main-split-grid { grid-template-columns: 1fr; }
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .field label {
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
 
     .field input, .field select {
       border: 1px solid var(--border);
@@ -537,44 +397,13 @@
       background: var(--surface);
       color: var(--text);
       width: 100%;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
 
-    /* 新增表單「訓練日」與「場地」下拉選單色彩區別 */
-    .field select.select-type-eccentric {
-      background: #eef2ff;
-      border-color: #6366f1;
-      color: #3730a3;
-      font-weight: 700;
-    }
-
-    .field select.select-type-explosive {
-      background: #ffe4e6;
-      border-color: #f43f5e;
-      color: #be123c;
-      font-weight: 700;
-    }
-
-    .field select.select-type-endurance {
-      background: #dcfce7;
-      border-color: #22c55e;
-      color: #15803d;
-      font-weight: 700;
-    }
-
-    .field select.select-venue-tidal {
-      background: #cffafe;
-      border-color: #06b6d4;
-      color: #0e7490;
-      font-weight: 700;
-    }
-
-    .field select.select-venue-aires {
-      background: #fef3c7;
-      border-color: #f59e0b;
-      color: #b45309;
-      font-weight: 700;
-    }
+    .field select.select-type-eccentric { background: #eef2ff; border-color: #6366f1; color: #3730a3; font-weight: 700; }
+    .field select.select-type-explosive { background: #ffe4e6; border-color: #f43f5e; color: #be123c; font-weight: 700; }
+    .field select.select-type-endurance { background: #dcfce7; border-color: #22c55e; color: #15803d; font-weight: 700; }
+    .field select.select-venue-tidal { background: #cffafe; border-color: #06b6d4; color: #0e7490; font-weight: 700; }
+    .field select.select-venue-aires { background: #fef3c7; border-color: #f59e0b; color: #b45309; font-weight: 700; }
 
     .filter-bar {
       display: flex;
@@ -595,12 +424,8 @@
       color: var(--text);
     }
 
-    /* 場次與同項目合併卡片 */
-    .session-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    /* 場次卡片 */
+    .session-list { display: flex; flex-direction: column; gap: 12px; }
 
     .session-card {
       border: 1px solid var(--border);
@@ -610,13 +435,8 @@
       overflow: hidden;
     }
 
-    .session-card.venue-tidal {
-      border-left-color: #0e7490;
-    }
-
-    .session-card.venue-aires {
-      border-left-color: #b45309;
-    }
+    .session-card.venue-tidal { border-left-color: #0e7490; }
+    .session-card.venue-aires { border-left-color: #b45309; }
 
     .session-header {
       display: flex;
@@ -630,111 +450,30 @@
       user-select: none;
     }
 
-    .session-card.venue-tidal .session-header {
-      background: #f0f9ff;
-    }
+    .session-card.venue-tidal .session-header { background: #f0f9ff; }
+    .session-card.venue-aires .session-header { background: #fffbeb; }
 
-    .session-card.venue-aires .session-header {
-      background: #fffbeb;
-    }
+    .session-meta-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .session-meta-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--muted); }
+    .session-date { font-weight: 700; font-size: 0.88rem; color: var(--text); }
 
-    .session-meta-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
+    .badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .badge-type-eccentric { background: #e0e7ff; color: #3730a3; }
+    .badge-type-explosive { background: #ffe4e6; color: #be123c; }
+    .badge-type-endurance { background: #dcfce7; color: #15803d; }
+    .badge-venue-tidal { background: #cffafe; color: #0e7490; }
+    .badge-venue-aires { background: #fef3c7; color: #b45309; }
 
-    .session-meta-right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    .vol-chip { padding: 2px 7px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
+    .vol-lower { background: var(--accent-teal-bg); color: var(--accent-teal-text); }
+    .vol-upper { background: var(--accent-indigo-bg); color: var(--accent-indigo-text); }
 
-    .session-date {
-      font-weight: 700;
-      font-size: 0.88rem;
-      color: var(--text);
-    }
+    .session-card.expanded .session-header { border-bottom: 1px solid var(--border); }
+    .session-body { padding: 10px 12px; display: none; flex-direction: column; gap: 8px; }
+    .session-card.expanded .session-body { display: flex; }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
+    .toggle-session-btn { padding: 3px 8px; font-size: 0.76rem; background: var(--surface); }
 
-    /* 訓練日色彩區別 */
-    .badge-type-eccentric {
-      background: #e0e7ff;
-      color: #3730a3;
-    }
-
-    .badge-type-explosive {
-      background: #ffe4e6;
-      color: #be123c;
-    }
-
-    .badge-type-endurance {
-      background: #dcfce7;
-      color: #15803d;
-    }
-
-    /* 場地色彩區別 */
-    .badge-venue-tidal {
-      background: #cffafe;
-      color: #0e7490;
-    }
-
-    .badge-venue-aires {
-      background: #fef3c7;
-      color: #b45309;
-    }
-
-    .vol-chip {
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-
-    .vol-lower {
-      background: var(--accent-teal-bg);
-      color: var(--accent-teal-text);
-    }
-
-    .vol-upper {
-      background: var(--accent-indigo-bg);
-      color: var(--accent-indigo-text);
-    }
-
-    .session-card.expanded .session-header {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .session-body {
-      padding: 10px 12px;
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .session-card.expanded .session-body {
-      display: flex;
-    }
-
-    .toggle-session-btn {
-      padding: 3px 8px;
-      font-size: 0.76rem;
-      background: var(--surface);
-    }
-
-    /* 合併後的單一項目卡片 */
     .merged-exercise-card {
       border: 1px solid #eceff5;
       border-radius: var(--radius-sm);
@@ -745,30 +484,10 @@
       gap: 8px;
     }
 
-    .merged-exercise-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .merged-exercise-title {
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .merged-exercise-summary {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .merged-sets-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .merged-exercise-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .merged-exercise-title { font-weight: 700; font-size: 0.92rem; }
+    .merged-exercise-summary { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .merged-sets-list { display: flex; flex-direction: column; gap: 6px; }
 
     .merged-set-row {
       display: flex;
@@ -781,62 +500,21 @@
       background: var(--surface-subtle);
     }
 
-    .merged-set-inline {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      flex: 1;
-      min-width: 0;
-    }
+    .merged-set-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+    .load-pill { background: var(--accent-amber-bg); color: var(--accent-amber-text); font-weight: 700; font-size: 0.8rem; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+    .sets-detail-pill { background: var(--surface); border: 1px solid var(--border); font-size: 0.8rem; padding: 2px 8px; border-radius: 6px; color: var(--text); white-space: nowrap; }
+    .set-note { font-size: 0.78rem; color: var(--muted); }
 
-    .merged-weight-chunk {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .plus-joiner {
-      font-weight: 700;
-      color: var(--primary);
-      padding: 0 2px;
-      font-size: 0.85rem;
-    }
-
-    .load-pill {
-      background: var(--accent-amber-bg);
-      color: var(--accent-amber-text);
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 2px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .sets-detail-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      padding: 2px 8px;
-      border-radius: 6px;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .set-note {
-      font-size: 0.78rem;
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
       color: var(--muted);
+      font-size: 0.9rem;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
     }
 
-    .row-delete-actions {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px;
-    }
-
-    /* 雲端設定 Modal */
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -848,9 +526,7 @@
       z-index: 100;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
       width: 100%;
@@ -864,33 +540,11 @@
       gap: 12px;
     }
 
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    button.cloud-pull-btn {
-      background: #fef3c7;
-      border-color: #f59e0b;
-      color: #92400e;
-    }
-
-    button.cloud-pull-btn:hover {
-      background: #fde68a;
-    }
-
-    button.cloud-push-btn {
-      background: #ecfeff;
-      border-color: #06b6d4;
-      color: #0e7490;
-    }
-
-    button.cloud-push-btn:hover {
-      background: #cffafe;
-    }
+    .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+    button.cloud-pull-btn { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    button.cloud-pull-btn:hover { background: #fde68a; }
+    button.cloud-push-btn { background: #ecfeff; border-color: #06b6d4; color: #0e7490; }
+    button.cloud-push-btn:hover { background: #cffafe; }
 
     .cloud-confirm-box {
       border: 1px solid #fcd34d;
@@ -904,21 +558,9 @@
       color: #78350f;
     }
 
-    .cloud-confirm-box.push-confirm {
-      border-color: #67e8f9;
-      background: #ecfeff;
-      color: #164e63;
-    }
-
-    .cloud-confirm-box.open {
-      display: flex;
-    }
-
-    .cloud-confirm-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-    }
+    .cloud-confirm-box.push-confirm { border-color: #67e8f9; background: #ecfeff; color: #164e63; }
+    .cloud-confirm-box.open { display: flex; }
+    .cloud-confirm-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
     .toast {
       position: fixed;
@@ -937,10 +579,7 @@
       z-index: 200;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
@@ -953,7 +592,7 @@
           <input type="text" id="appTitleInput" class="title-edit-input" style="display:none;" aria-label="編輯追蹤器名稱" />
         </div>
         <div class="topbar-sub">
-          <span id="cloudStatusBadge" class="status-pill">本機儲存模式</span>
+          <span id="cloudStatusBadge" class="status-pill">已設定雲端試算表</span>
           <span id="recordSummaryText"></span>
         </div>
       </div>
@@ -978,10 +617,10 @@
       </div>
     </header>
 
-    <!-- 頂部 4 張精簡概況卡 -->
+    <!-- 頂部 4 張概況卡 -->
     <section id="overviewGrid" class="overview-grid" aria-label="訓練概況"></section>
 
-    <!-- 依場地分區 Max 紀錄（僅顯示最大值與日期） -->
+    <!-- 依場地分區 Max 紀錄 -->
     <section class="card-panel" aria-label="依場地分區 Max 紀錄">
       <div class="panel-header">
         <h2 class="panel-title">場地 Max 紀錄（最大值／日期）</h2>
@@ -990,9 +629,9 @@
       <div id="venueMaxContainer" class="venue-sections"></div>
     </section>
 
-    <!-- 左右雙欄：左側新增紀錄，右側篩選與場次明細 -->
+    <!-- 左右雙欄 -->
     <div class="main-split-grid">
-      <!-- 左側：新增訓練紀錄 -->
+      <!-- 新增紀錄表單 -->
       <section class="card-panel" aria-label="新增訓練紀錄">
         <div class="panel-header">
           <h2 class="panel-title">新增訓練紀錄</h2>
@@ -1023,7 +662,7 @@
             <select id="inputExercise"></select>
           </div>
           <div class="field">
-            <label id="loadLabel" for="inputLoad">重量 / 高度</label>
+            <label id="loadLabel" for="inputLoad">重量 (kg)</label>
             <input type="number" id="inputLoad" step="0.5" min="0" placeholder="例如 30 或 60" required />
           </div>
           <div class="field">
@@ -1040,7 +679,7 @@
         </form>
       </section>
 
-      <!-- 右側：篩選列與訓練場次明細 -->
+      <!-- 篩選與明細 -->
       <section class="card-panel" aria-label="訓練場次明細">
         <div class="panel-header">
           <h2 class="panel-title">訓練場次明細</h2>
@@ -1048,9 +687,7 @@
         </div>
 
         <div class="filter-bar">
-          <select id="filterDateSelect" aria-label="依日期篩選">
-            <option value="">全部日期</option>
-          </select>
+          <select id="filterDateSelect" aria-label="依日期篩選"><option value="">全部日期</option></select>
           <select id="filterTypeSelect" aria-label="依訓練日篩選">
             <option value="">全部訓練日</option>
             <option value="離心日">離心日</option>
@@ -1062,9 +699,7 @@
             <option value="Tidal">Tidal</option>
             <option value="愛力士">愛力士</option>
           </select>
-          <select id="filterExerciseSelect" aria-label="依項目篩選">
-            <option value="">全部項目</option>
-          </select>
+          <select id="filterExerciseSelect" aria-label="依項目篩選"><option value="">全部項目</option></select>
           <input type="text" id="filterKeywordInput" placeholder="搜尋備註或組數..." aria-label="關鍵字搜尋" />
         </div>
 
@@ -1078,23 +713,23 @@
     <div class="modal-card">
       <h3 id="cloudModalTitle" style="margin:0;">Google 試算表雲端同步設定</h3>
       <p style="margin:0; font-size:0.84rem; color:var(--muted);">
-        輸入 Google Apps Script Web App URL。<br />
-        ・<strong>⬆ 上傳本機紀錄到雲端</strong>：把這台裝置目前的紀錄寫入雲端試算表。<br />
-        ・<strong>⬇ 下載雲端紀錄到此裝置</strong>：用雲端紀錄覆蓋這台裝置（換手機或需要還原時使用）。
+        輸入 Google Apps Script Web App URL。每次開啟網頁時會自動同步雲端最新紀錄與標題。<br />
+        ・<strong>⬆ 上傳本機紀錄到雲端</strong>：把這台裝置目前的紀錄與標題寫入雲端試算表。<br />
+        ・<strong>⬇ 下載雲端紀錄到此裝置</strong>：用雲端紀錄與標題覆蓋這台裝置。
       </p>
       <div class="field">
         <label for="gasUrlInput">Apps Script Web App URL</label>
         <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
       </div>
       <div id="cloudPullConfirmBox" class="cloud-confirm-box" role="alert">
-        <div id="cloudPullConfirmText"><strong>確定要下載雲端紀錄並覆蓋這台裝置嗎？</strong> 這台裝置上尚未上傳到雲端的本機修改會被取代。</div>
+        <div><strong>確定要下載雲端紀錄並覆蓋這台裝置嗎？</strong> 本機尚未上傳的修改會被取代。</div>
         <div class="cloud-confirm-actions">
           <button type="button" id="cancelPullConfirmBtn">取消</button>
           <button type="button" id="confirmPullBtn" class="danger-soft">確定覆蓋本機</button>
         </div>
       </div>
       <div id="cloudPushConfirmBox" class="cloud-confirm-box push-confirm" role="alert">
-        <div id="cloudPushConfirmText"><strong>確定要將這台裝置的紀錄上傳到雲端嗎？</strong> 雲端試算表目前的內容會被這份紀錄更新。</div>
+        <div><strong>確定要將這台裝置的紀錄與標題上傳到雲端嗎？</strong></div>
         <div class="cloud-confirm-actions">
           <button type="button" id="cancelPushConfirmBtn">取消</button>
           <button type="button" id="confirmPushBtn" class="primary">確定上傳雲端</button>
@@ -1114,12 +749,10 @@
   <script>
     const STORAGE_KEY = "workout_tracker_records_v1";
     const CLOUD_URL_KEY = "workout_tracker_gas_url_v1";
-    // 預設的 Apps Script Web App 網址（有設定時每次開啟會直接帶入，不需重新輸入）
     const DEFAULT_CLOUD_URL = "https://script.google.com/macros/s/AKfycbwV9qd7H_QikEdTbFcvO3pi5jLANg88lEWHRx2TbS9uB4Q7_kfn5H0mREK1awvt_Y3bDA/exec";
     const TITLE_STORAGE_KEY = "workout_tracker_custom_title_v1";
     const DEFAULT_TITLE = "訓練紀錄與 Max 追蹤器";
 
-    // 13 項標準訓練項目與身體部位／單位定義
     const EXERCISES = [
       { name: "左腳腿推", unit: "kg", region: "lower" },
       { name: "雙腳腿推", unit: "kg", region: "lower" },
@@ -1140,7 +773,6 @@
     const VENUES = ["愛力士", "Tidal"];
     const TRAINING_TYPES = ["離心日", "爆發日", "耐力日"];
 
-    // 頂部狀態變數宣告
     let records = [];
     let selectedDateFilter = "";
     let selectedTypeFilter = "";
@@ -1153,43 +785,65 @@
     let expandedSessionKeys = new Set();
     let hasInitializedExpandedSessions = false;
 
-    // 解析組數與下數表達式（支援 12+10+8、3x12、2×15 等格式）
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function getAppTitle() {
+      return localStorage.getItem(TITLE_STORAGE_KEY) || DEFAULT_TITLE;
+    }
+
+    function applyAppTitle(title) {
+      const clean = String(title || "").trim() || DEFAULT_TITLE;
+      localStorage.setItem(TITLE_STORAGE_KEY, clean);
+      const displayEl = document.getElementById("appTitleDisplay");
+      if (displayEl) displayEl.textContent = clean;
+      document.title = clean;
+    }
+
+    function getCloudUrl() {
+      return (localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_CLOUD_URL).trim();
+    }
+
+    function updateCloudBadge() {
+      const badge = document.getElementById("cloudStatusBadge");
+      if (!badge) return;
+      const url = getCloudUrl();
+      if (url) {
+        badge.textContent = "已設定雲端試算表";
+        badge.classList.remove("local");
+      } else {
+        badge.textContent = "本機儲存模式";
+        badge.classList.add("local");
+      }
+    }
+
     function parseScheme(raw) {
       const text = String(raw || "").trim();
       if (!text) return { setsCount: 0, totalReps: 0 };
-
       const mainPart = text.split(/[（(]/)[0];
-      const tokens = mainPart
-        .split(/[+,，、\s]+/)
-        .map(t => t.trim())
-        .filter(Boolean);
-
+      const tokens = mainPart.split(/[+,，、\s]+/).map(t => t.trim()).filter(Boolean);
       let setsCount = 0;
       let totalReps = 0;
 
       for (const token of tokens) {
         const clean = token.replace(/^[×xX*]+|[×xX*]+$/g, "");
         if (!clean) continue;
-
         const multMatch = clean.match(/^(\d+)\s*[×xX*]\s*(\d+)$/);
         if (multMatch) {
           const a = Number(multMatch[1]);
           const b = Number(multMatch[2]);
-          if (a <= 6 && b > a) {
-            setsCount += a;
-            totalReps += a * b;
-          } else {
-            setsCount += b;
-            totalReps += a * b;
-          }
+          if (a <= 6 && b > a) { setsCount += a; totalReps += a * b; }
+          else { setsCount += b; totalReps += a * b; }
           continue;
         }
-
         const singleNum = Number(clean);
-        if (!Number.isNaN(singleNum) && singleNum > 0) {
-          setsCount += 1;
-          totalReps += singleNum;
-        }
+        if (!Number.isNaN(singleNum) && singleNum > 0) { setsCount += 1; totalReps += singleNum; }
       }
 
       if (setsCount === 0) {
@@ -1199,7 +853,6 @@
           totalReps = fallbackNums.reduce((acc, n) => acc + Number(n), 0);
         }
       }
-
       return { setsCount, totalReps };
     }
 
@@ -1223,354 +876,183 @@
       };
     }
 
-    // 整合 Nov-Dec 2026 Google Keep 紀錄與指定調整
-    const DEFAULT_RECORDS = [
-      // 2026-12-16 離心日（Tidal）
-      createRecord("2026-12-16", "離心日", "Tidal", "左腳腿伸", 35, "14+10+8", "原文輸入 14+10++8，已保留並標註雙加號"),
-      createRecord("2026-12-16", "離心日", "Tidal", "雙腳腿伸", 60, "10×2"),
-      createRecord("2026-12-16", "離心日", "Tidal", "擴胸", 20, "15×2"),
-      createRecord("2026-12-16", "離心日", "Tidal", "擴胸", 25, "15+10"),
-      createRecord("2026-12-16", "離心日", "Tidal", "左腳腿推", 40, "13+10+8"),
-      createRecord("2026-12-16", "離心日", "Tidal", "雙腳腿推", 60, "15+15"),
+    function getDefaultRecords() {
+      return [
+        createRecord("2025-12-16", "離心日", "Tidal", "雙腳腿推", 120, "10+10+8", "控制下放 3 秒"),
+        createRecord("2025-12-12", "爆發日", "愛力士", "左腳腿推", 65, "3x8"),
+        createRecord("2025-12-12", "爆發日", "愛力士", "原地彈跳", 60, "3x5"),
+        createRecord("2025-11-29", "耐力日", "愛力士", "左腳腿伸", 35, "12+12+10"),
+        createRecord("2025-11-29", "耐力日", "愛力士", "站姿左屈腿", 25, "3x12")
+      ];
+    }
 
-      // 2026-12-12 離心日（愛力士）
-      createRecord("2026-12-12", "離心日", "愛力士", "左腳腿推", 20, "12+10+10", "單腿推；忘記漸進"),
-      createRecord("2026-12-12", "離心日", "愛力士", "雙腳腿推", 30, "12×2", "雙腿推"),
-      createRecord("2026-12-12", "離心日", "愛力士", "左腳腿伸", 40, "12+10+8", "單腿伸"),
-      createRecord("2026-12-12", "離心日", "愛力士", "雙腳腿伸", 65, "9×2", "雙腿伸"),
-      createRecord("2026-12-12", "離心日", "愛力士", "平胸", 30, "15×3", "Vertical Chest"),
-      createRecord("2026-12-12", "離心日", "愛力士", "上胸", 30, "12×2+10"),
-
-      // 2026-12-09 離心日（Tidal）
-      createRecord("2026-12-09", "離心日", "Tidal", "左腳腿伸", 35, "12+8+6", "單腳腿伸"),
-      createRecord("2026-12-09", "離心日", "Tidal", "雙腳腿伸", 55, "8+6"),
-      createRecord("2026-12-09", "離心日", "Tidal", "左腳腿推", 40, "10+8+6", "單腳腿推"),
-      createRecord("2026-12-09", "離心日", "Tidal", "雙腳腿推", 50, "15"),
-      createRecord("2026-12-09", "離心日", "Tidal", "雙腳腿推", 60, "15"),
-
-      // 2026-12-05 爆發日（愛力士）
-      createRecord("2026-12-05", "爆發日", "愛力士", "雙腳腿推", 30, "2×15", "腿推（雙腳）"),
-      createRecord("2026-12-05", "爆發日", "愛力士", "左腳腿推", 20, "3×8", "腿推（單腳）"),
-      createRecord("2026-12-05", "爆發日", "愛力士", "擴胸", 20, "12×2+10"),
-      createRecord("2026-12-05", "爆發日", "愛力士", "雙腳腿伸", 65, "2×12"),
-      createRecord("2026-12-05", "爆發日", "愛力士", "左腳腿伸", 40, "15+15+13", "單腳腿伸"),
-      createRecord("2026-12-05", "爆發日", "愛力士", "平胸", 30, "15×3", "Vertical chest"),
-
-      // 2026-11-29 耐力日（愛力士）
-      createRecord("2026-11-29", "耐力日", "愛力士", "上胸", 30, "3×10"),
-      createRecord("2026-11-29", "耐力日", "愛力士", "平胸", 30, "12×3", "Vertical chest"),
-      createRecord("2026-11-29", "耐力日", "愛力士", "擴胸", 20, "12×2+8"),
-      createRecord("2026-11-29", "耐力日", "愛力士", "原地彈跳", 60, "10", "60cm ×10"),
-      createRecord("2026-11-29", "耐力日", "愛力士", "原地落下", 60, "10", "60cm ×10"),
-      createRecord("2026-11-29", "耐力日", "愛力士", "站姿左屈腿", 20, "12+8+8", "站姿左/右腳屈腿（1×12、8×2）"),
-      createRecord("2026-11-29", "耐力日", "愛力士", "站姿右屈腿", 20, "12+8+8", "站姿左/右腳屈腿（1×12、8×2）"),
-      createRecord("2026-11-29", "耐力日", "愛力士", "雙腳腿伸", 55, "20×2"),
-      createRecord("2026-11-29", "耐力日", "愛力士", "左腳腿伸", 35, "25+20+15", "單腳腿伸"),
-
-      // 2026-11-12 耐力日（Tidal）
-      createRecord("2026-11-12", "耐力日", "Tidal", "雙腳腿推", 45, "3×20"),
-      createRecord("2026-11-12", "耐力日", "Tidal", "雙腳腿推", 30, "20×3", "腿推（更正）"),
-      createRecord("2026-11-12", "耐力日", "Tidal", "左腳腿伸", 30, "20×3", "單腿腿伸 (30kg)"),
-      createRecord("2026-11-12", "耐力日", "Tidal", "雙腳腿伸", 55, "2×20"),
-      createRecord("2026-11-12", "耐力日", "Tidal", "左腳腿伸", 35, "25+20+15", "單腿腿伸；可能需要降重量"),
-
-      // 2026-11-07 爆發日（愛力士）
-      createRecord("2026-11-07", "爆發日", "愛力士", "站姿左屈腿", 20, "12+12+8", "2×12, 8×1"),
-      createRecord("2026-11-07", "爆發日", "愛力士", "站姿右屈腿", 20, "12+12+8", "新增一組站姿右屈腿"),
-      createRecord("2026-11-07", "爆發日", "愛力士", "腹部（槓片）", 20, "8+8+6"),
-      createRecord("2026-11-07", "爆發日", "愛力士", "腹部（槓片）", 15, "6+6"),
-      createRecord("2026-11-07", "爆發日", "愛力士", "上胸", 30, "12+12+10+8", "12×2, 10+8"),
-      createRecord("2026-11-07", "爆發日", "愛力士", "拉背", 30, "12+10+8+8", "12+10+8×2"),
-      createRecord("2026-11-07", "爆發日", "愛力士", "平胸", 30, "4×12"),
-      createRecord("2026-11-07", "爆發日", "愛力士", "左腳腿伸", 40, "2×15", "單腳腿伸"),
-      createRecord("2026-11-07", "爆發日", "愛力士", "左腳腿伸", 35, "1×15", "單腳腿伸")
-    ];
-
-    function loadLocalRecords() {
+    function loadRecords() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_RECORDS));
-          return DEFAULT_RECORDS.map(r => ({ ...r }));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
         }
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed) || parsed.length === 0) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_RECORDS));
-          return DEFAULT_RECORDS.map(r => ({ ...r }));
-        }
-        return parsed;
-      } catch (err) {
-        console.error("讀取本機紀錄失敗：", err);
-        return DEFAULT_RECORDS.map(r => ({ ...r }));
+      } catch (e) {
+        console.warn("讀取本機紀錄失敗", e);
       }
+      return getDefaultRecords();
     }
 
-    function saveLocalRecords(nextRecords) {
-      records = Array.isArray(nextRecords) && nextRecords.length > 0
-        ? nextRecords
-        : DEFAULT_RECORDS.map(r => ({ ...r }));
+    function saveRecords() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-      } catch (err) {
-        console.error("儲存本機紀錄失敗：", err);
+      } catch (e) {
+        console.warn("儲存本機紀錄失敗", e);
       }
-    }
-
-    function getCloudUrl() {
-      try {
-        const defaultUrl = String(DEFAULT_CLOUD_URL || "").trim();
-        if (defaultUrl) {
-          return defaultUrl;
-        }
-        const saved = localStorage.getItem(CLOUD_URL_KEY);
-        return saved !== null ? String(saved).trim() : "";
-      } catch {
-        return String(DEFAULT_CLOUD_URL || "").trim();
-      }
-    }
-
-    function setCloudUrl(url) {
-      try {
-        localStorage.setItem(CLOUD_URL_KEY, String(url || "").trim());
-      } catch (err) {
-        console.error("儲存雲端網址失敗：", err);
-      }
-      updateCloudStatusBadge();
-    }
-
-    function getCustomTitle() {
-      try {
-        return localStorage.getItem(TITLE_STORAGE_KEY) || DEFAULT_TITLE;
-      } catch {
-        return DEFAULT_TITLE;
-      }
-    }
-
-    function saveCustomTitle(nextTitle) {
-      const cleaned = String(nextTitle || "").trim() || DEFAULT_TITLE;
-      try {
-        localStorage.setItem(TITLE_STORAGE_KEY, cleaned);
-      } catch (err) {
-        console.error("儲存名稱失敗：", err);
-      }
-      document.title = cleaned;
-      const displayEl = document.getElementById("appTitleDisplay");
-      if (displayEl) displayEl.textContent = cleaned;
-    }
-
-    function initEditableTitle() {
-      const displayEl = document.getElementById("appTitleDisplay");
-      const inputEl = document.getElementById("appTitleInput");
-      if (!displayEl || !inputEl) return;
-
-      saveCustomTitle(getCustomTitle());
-
-      const finishEdit = (shouldSave) => {
-        if (inputEl.style.display === "none") return;
-        if (shouldSave) {
-          saveCustomTitle(inputEl.value);
-          showToast("已更新追蹤器名稱");
-        }
-        inputEl.style.display = "none";
-        displayEl.style.display = "inline";
-      };
-
-      displayEl.addEventListener("click", () => {
-        inputEl.value = displayEl.textContent;
-        displayEl.style.display = "none";
-        inputEl.style.display = "inline-block";
-        inputEl.focus();
-        inputEl.select();
-      });
-
-      inputEl.addEventListener("keydown", e => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          finishEdit(true);
-        } else if (e.key === "Escape") {
-          finishEdit(false);
-        }
-      });
-
-      inputEl.addEventListener("blur", () => finishEdit(true));
-    }
-
-    function updateCloudStatusBadge(lastSyncLabel = "") {
-      const badge = document.getElementById("cloudStatusBadge");
-      if (!badge) return;
-      const url = getCloudUrl();
-      if (url) {
-        badge.textContent = lastSyncLabel ? `已設定雲端試算表・${lastSyncLabel}` : "已設定雲端試算表";
-        badge.style.background = "#e6f7f4";
-        badge.style.color = "#0f6e5e";
-      } else {
-        badge.textContent = "本機儲存模式";
-        badge.style.background = "#f1f4f9";
-        badge.style.color = "#5c687a";
-      }
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      if (!toast) return;
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
     }
 
     function formatShortDate(dateStr) {
-      if (!dateStr || dateStr.length < 10) return dateStr || "";
-      return `${dateStr.slice(5, 7).replace(/^0/, "")}/${dateStr.slice(8, 10).replace(/^0/, "")}`;
+      if (!dateStr) return "";
+      const parts = dateStr.split("-");
+      if (parts.length === 3) return `${parts[1]}/${parts[2]}`;
+      return dateStr;
     }
 
-    function getSessionKey(rec) {
-      return `${rec.date}__${rec.trainingType}__${rec.venue}`;
+    function getTypeClass(type) {
+      if (type === "離心日") return "eccentric";
+      if (type === "爆發日") return "explosive";
+      return "endurance";
     }
 
-    function computeOverview() {
-      const sessionsMap = new Map();
-      for (const r of records) {
-        const key = getSessionKey(r);
-        if (!sessionsMap.has(key)) {
-          sessionsMap.set(key, {
-            key,
-            date: r.date,
-            trainingType: r.trainingType,
-            venue: r.venue
-          });
-        }
-      }
-      const allSessions = Array.from(sessionsMap.values()).sort((a, b) =>
-        b.date.localeCompare(a.date) || a.key.localeCompare(b.key)
-      );
+    function getVenueClass(venue) {
+      return venue === "Tidal" ? "tidal" : "aires";
+    }
 
-      function buildCardData(label, typeFilter) {
-        const matched = typeFilter
-          ? allSessions.filter(s => s.trainingType === typeFilter)
-          : allSessions;
-        const latest = matched[0];
-        return {
-          label,
-          typeFilter: typeFilter || "",
-          count: matched.length,
-          recentText: latest
-            ? `最近：${formatShortDate(latest.date)}（${latest.venue}）`
-            : "最近：尚無場次"
-        };
+    function updateFormSelectColors() {
+      const typeSel = document.getElementById("inputTrainingType");
+      const venueSel = document.getElementById("inputVenue");
+      if (typeSel) {
+        typeSel.className = `select-type-${getTypeClass(typeSel.value)}`;
       }
+      if (venueSel) {
+        venueSel.className = `select-venue-${getVenueClass(venueSel.value)}`;
+      }
+    }
 
-      return [
-        buildCardData("離心日", "離心日"),
-        buildCardData("爆發日", "爆發日"),
-        buildCardData("耐力日", "耐力日"),
-        buildCardData("累計訓練", "")
-      ];
+    function populateSelectOptions() {
+      const exSel = document.getElementById("inputExercise");
+      const filterExSel = document.getElementById("filterExerciseSelect");
+      if (exSel) {
+        exSel.innerHTML = EXERCISES.map(e => `<option value="${e.name}">${e.name} (${e.unit})</option>`).join("");
+      }
+      if (filterExSel) {
+        filterExSel.innerHTML = `<option value="">全部項目</option>` + EXERCISES.map(e => `<option value="${e.name}">${e.name}</option>`).join("");
+      }
+    }
+
+    function refreshDateFilterOptions() {
+      const sel = document.getElementById("filterDateSelect");
+      if (!sel) return;
+      const dates = Array.from(new Set(records.map(r => r.date))).sort((a, b) => b.localeCompare(a));
+      const current = selectedDateFilter;
+      sel.innerHTML = `<option value="">全部日期</option>` + dates.map(d => `<option value="${d}">${d}</option>`).join("");
+      sel.value = dates.includes(current) ? current : "";
     }
 
     function renderOverview() {
       const container = document.getElementById("overviewGrid");
-      const items = computeOverview();
-      container.innerHTML = items
-        .map(item => {
-          const isActive =
-            item.typeFilter !== "" && selectedTypeFilter === item.typeFilter;
-          const colorClass =
-            item.typeFilter === "離心日"
-              ? "card-type-eccentric"
-              : item.typeFilter === "爆發日"
-              ? "card-type-explosive"
-              : item.typeFilter === "耐力日"
-              ? "card-type-endurance"
-              : "card-type-total";
-          return `
-            <div class="overview-card ${colorClass} ${isActive ? "active" : ""}" data-type="${item.typeFilter}">
-              <div class="overview-label">${item.label}</div>
-              <div class="overview-count">${item.count} 場</div>
-              <div class="overview-recent">${item.recentText}</div>
-            </div>
-          `;
-        })
-        .join("");
+      if (!container) return;
 
+      const sessionMap = new Map();
+      records.forEach(r => {
+        const key = `${r.date}|${r.trainingType}|${r.venue}`;
+        if (!sessionMap.has(key)) sessionMap.set(key, { date: r.date, trainingType: r.trainingType, venue: r.venue });
+      });
+      const allSessions = Array.from(sessionMap.values()).sort((a, b) => b.date.localeCompare(a.date));
+
+      const cardsHtml = TRAINING_TYPES.map(type => {
+        const list = allSessions.filter(s => s.trainingType === type);
+        const latest = list[0];
+        const cls = getTypeClass(type);
+        const active = selectedTypeFilter === type ? "active" : "";
+        return `
+          <div class="overview-card card-type-${cls} ${active}" data-filter-type="${type}">
+            <div class="overview-label">${type}</div>
+            <div class="overview-count">${list.length} 場</div>
+            <div class="overview-recent">${latest ? `最近：${formatShortDate(latest.date)} (${latest.venue})` : "尚無紀錄"}</div>
+          </div>
+        `;
+      }).join("");
+
+      const latestAll = allSessions[0];
+      const totalActive = selectedTypeFilter === "" ? "active" : "";
+      const totalHtml = `
+        <div class="overview-card card-type-total ${totalActive}" data-filter-type="">
+          <div class="overview-label">全部場次</div>
+          <div class="overview-count">${allSessions.length} 場</div>
+          <div class="overview-recent">${latestAll ? `最新：${formatShortDate(latestAll.date)} ${latestAll.trainingType}` : "尚無紀錄"}</div>
+        </div>
+      `;
+
+      container.innerHTML = cardsHtml + totalHtml;
       container.querySelectorAll(".overview-card").forEach(card => {
         card.addEventListener("click", () => {
-          const typeVal = card.dataset.type || "";
-          if (!typeVal) {
-            selectedTypeFilter = "";
-          } else {
-            selectedTypeFilter = selectedTypeFilter === typeVal ? "" : typeVal;
-          }
-          document.getElementById("filterTypeSelect").value = selectedTypeFilter;
+          const t = card.getAttribute("data-filter-type") || "";
+          selectedTypeFilter = selectedTypeFilter === t ? "" : t;
+          const sel = document.getElementById("filterTypeSelect");
+          if (sel) sel.value = selectedTypeFilter;
           renderAll();
         });
       });
-    }
 
-    function computeVenueMaxMap() {
-      const map = new Map();
-      for (const r of records) {
-        const meta = EXERCISE_META[r.exercise] || { unit: r.unit || "kg" };
-        const key = `${r.venue}__${r.exercise}`;
-        const val = Number(r.load) || 0;
-        const prev = map.get(key);
-        if (
-          !prev ||
-          val > prev.maxVal ||
-          (val === prev.maxVal && r.date > prev.date)
-        ) {
-          map.set(key, {
-            maxVal: val,
-            unit: r.unit || meta.unit,
-            date: r.date
-          });
-        }
+      const summaryEl = document.getElementById("recordSummaryText");
+      if (summaryEl) {
+        summaryEl.textContent = `共 ${allSessions.length} 場次／${records.length} 筆明細`;
       }
-      return map;
     }
 
     function renderVenueMax() {
       const container = document.getElementById("venueMaxContainer");
-      const maxMap = computeVenueMaxMap();
+      if (!container) return;
 
       container.innerHTML = VENUES.map(venue => {
-        const venueBoxClass = venue === "Tidal" ? "venue-tidal" : "venue-aires";
-        const cardsHtml = EXERCISES.map(ex => {
-          const key = `${venue}__${ex.name}`;
-          const info = maxMap.get(key);
-          const isSelected = selectedMaxKey === key;
+        const venueCls = getVenueClass(venue);
+        const vRecords = records.filter(r => r.venue === venue);
+        const cards = EXERCISES.map(ex => {
+          const exRecs = vRecords.filter(r => r.exercise === ex.name);
+          let maxRec = null;
+          exRecs.forEach(r => {
+            if (!maxRec || Number(r.load) > Number(maxRec.load) || (Number(r.load) === Number(maxRec.load) && r.date > maxRec.date)) {
+              maxRec = r;
+            }
+          });
+          const key = `${venue}|${ex.name}`;
+          const isSelected = selectedMaxKey === key ? "selected" : "";
           return `
-            <div class="max-card ${isSelected ? "selected" : ""}" data-venue="${venue}" data-exercise="${ex.name}">
+            <div class="max-card ${isSelected}" data-venue="${venue}" data-exercise="${ex.name}">
               <div class="max-card-top">
                 <span class="max-ex-name" title="${ex.name}">${ex.name}</span>
-                ${
-                  info
-                    ? `<span class="max-val-pill">${info.maxVal} ${info.unit}</span>`
-                    : `<span class="max-empty-text">--</span>`
-                }
+                ${maxRec ? `<span class="max-val-pill">${maxRec.load} ${ex.unit}</span>` : ""}
               </div>
-              <div class="max-date-text">${info ? formatShortDate(info.date) : "無紀錄"}</div>
+              <div class="${maxRec ? "max-date-text" : "max-empty-text"}">
+                ${maxRec ? formatShortDate(maxRec.date) : "尚無紀錄"}
+              </div>
             </div>
           `;
         }).join("");
 
         return `
-          <div class="venue-box ${venueBoxClass}">
+          <div class="venue-box venue-${venueCls}">
             <div class="venue-box-title">
               <span>${venue}</span>
-              <span style="font-size:0.75rem; color:var(--muted);">${EXERCISES.length} 項</span>
+              <span style="font-size:0.75rem; color:var(--muted);">${vRecords.length} 筆</span>
             </div>
-            <div class="max-mini-grid">${cardsHtml}</div>
+            <div class="max-mini-grid">${cards}</div>
           </div>
         `;
       }).join("");
 
       container.querySelectorAll(".max-card").forEach(card => {
         card.addEventListener("click", () => {
-          const venue = card.dataset.venue;
-          const exercise = card.dataset.exercise;
-          const key = `${venue}__${exercise}`;
-
+          const venue = card.getAttribute("data-venue");
+          const ex = card.getAttribute("data-exercise");
+          const key = `${venue}|${ex}`;
           if (selectedMaxKey === key) {
             selectedMaxKey = "";
             selectedVenueFilter = "";
@@ -1578,9 +1060,8 @@
           } else {
             selectedMaxKey = key;
             selectedVenueFilter = venue;
-            selectedExerciseFilter = exercise;
+            selectedExerciseFilter = ex;
           }
-
           document.getElementById("filterVenueSelect").value = selectedVenueFilter;
           document.getElementById("filterExerciseSelect").value = selectedExerciseFilter;
           renderAll();
@@ -1588,621 +1069,444 @@
       });
     }
 
-    function syncFilterOptions() {
-      const dateSelect = document.getElementById("filterDateSelect");
-      const dates = Array.from(new Set(records.map(r => r.date))).sort((a, b) => b.localeCompare(a));
-      dateSelect.innerHTML = `<option value="">全部日期</option>` +
-        dates.map(d => `<option value="${d}" ${d === selectedDateFilter ? "selected" : ""}>${d}</option>`).join("");
+    function renderSessions() {
+      const container = document.getElementById("sessionList");
+      if (!container) return;
 
-      const exSelect = document.getElementById("filterExerciseSelect");
-      exSelect.innerHTML = `<option value="">全部項目</option>` +
-        EXERCISES.map(ex => `<option value="${ex.name}" ${ex.name === selectedExerciseFilter ? "selected" : ""}>${ex.name}</option>`).join("");
-    }
-
-    function getFilteredRecords() {
       const kw = keywordFilter.trim().toLowerCase();
-      return records.filter(r => {
+      const filtered = records.filter(r => {
         if (selectedDateFilter && r.date !== selectedDateFilter) return false;
         if (selectedTypeFilter && r.trainingType !== selectedTypeFilter) return false;
         if (selectedVenueFilter && r.venue !== selectedVenueFilter) return false;
         if (selectedExerciseFilter && r.exercise !== selectedExerciseFilter) return false;
         if (kw) {
-          const hay = `${r.exercise} ${r.schemeText} ${r.note} ${r.venue} ${r.trainingType}`.toLowerCase();
+          const hay = `${r.exercise} ${r.note || ""} ${r.schemeText || ""} ${r.venue}`.toLowerCase();
           if (!hay.includes(kw)) return false;
         }
         return true;
       });
-    }
-
-    function renderSessions() {
-      const listEl = document.getElementById("sessionList");
-      const filtered = getFilteredRecords();
 
       if (filtered.length === 0) {
-        const hasActiveFilter = Boolean(
-          selectedDateFilter ||
-          selectedTypeFilter ||
-          selectedVenueFilter ||
-          selectedExerciseFilter ||
-          keywordFilter.trim()
-        );
-        listEl.innerHTML = hasActiveFilter
-          ? `<div style="color:var(--muted); font-size:0.9rem; padding:12px 0;">目前沒有符合篩選條件的訓練紀錄，可按右上角「清除所有篩選」。</div>`
-          : `<div style="color:var(--muted); font-size:0.9rem; padding:12px 0; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-               <span>目前尚無訓練紀錄。</span>
-               <button type="button" id="emptyRestoreDefaultBtn">還原預設紀錄</button>
-             </div>`;
-        const restoreBtn = document.getElementById("emptyRestoreDefaultBtn");
-        if (restoreBtn) {
-          restoreBtn.addEventListener("click", () => {
-            saveLocalRecords(DEFAULT_RECORDS.map(r => ({ ...r })));
-            hasInitializedExpandedSessions = false;
-            renderAll();
-            showToast("已還原預設紀錄");
-          });
-        }
+        container.innerHTML = `<div class="empty-state">目前沒有符合條件的訓練紀錄。</div>`;
         return;
       }
 
       const sessionMap = new Map();
-      for (const rec of filtered) {
-        const sKey = getSessionKey(rec);
-        if (!sessionMap.has(sKey)) {
-          sessionMap.set(sKey, {
-            key: sKey,
-            date: rec.date,
-            trainingType: rec.trainingType,
-            venue: rec.venue,
-            items: []
-          });
+      filtered.forEach(r => {
+        const key = `${r.date}|${r.trainingType}|${r.venue}`;
+        if (!sessionMap.has(key)) {
+          sessionMap.set(key, { key, date: r.date, trainingType: r.trainingType, venue: r.venue, items: [] });
         }
-        sessionMap.get(sKey).items.push(rec);
-      }
+        sessionMap.get(key).items.push(r);
+      });
 
-      const sortedSessions = Array.from(sessionMap.values()).sort((a, b) =>
-        b.date.localeCompare(a.date) || a.key.localeCompare(b.key)
-      );
-
-      // 初次載入時，預設只展開最新日期的場次，較舊日期保持精簡收合
-      if (!hasInitializedExpandedSessions && sortedSessions.length > 0) {
-        const latestDate = sortedSessions[0].date;
-        expandedSessionKeys = new Set(
-          sortedSessions.filter(s => s.date === latestDate).map(s => s.key)
-        );
+      const sessions = Array.from(sessionMap.values()).sort((a, b) => b.date.localeCompare(a.date));
+      if (!hasInitializedExpandedSessions && sessions.length > 0) {
+        expandedSessionKeys.add(sessions[0].key);
         hasInitializedExpandedSessions = true;
       }
 
-      listEl.innerHTML = sortedSessions.map(sess => {
-        const isExpanded = expandedSessionKeys.has(sess.key);
-        const venueClass = sess.venue === "Tidal" ? "venue-tidal" : "venue-aires";
-        const venueBadgeClass = sess.venue === "Tidal" ? "badge-venue-tidal" : "badge-venue-aires";
-        const typeBadgeClass =
-          sess.trainingType === "爆發日"
-            ? "badge-type-explosive"
-            : sess.trainingType === "耐力日"
-            ? "badge-type-endurance"
-            : "badge-type-eccentric";
-        let lowerReps = 0;
-        let upperReps = 0;
+      container.innerHTML = sessions.map(s => {
+        const isExpanded = expandedSessionKeys.has(s.key) || Boolean(selectedDateFilter || selectedExerciseFilter || kw);
+        const typeCls = getTypeClass(s.trainingType);
+        const venueCls = getVenueClass(s.venue);
+        let lowerVol = 0;
+        let upperVol = 0;
 
-        // 同一場次內，相同項目合併在同一張項目卡內
-        const mergedByExercise = new Map();
-        for (const r of sess.items) {
-          const meta = EXERCISE_META[r.exercise] || { region: "lower", unit: r.unit };
-          if (meta.region === "lower") {
-            lowerReps += Number(r.totalReps) || 0;
-          } else {
-            upperReps += Number(r.totalReps) || 0;
+        const exGroups = new Map();
+        s.items.forEach(item => {
+          const meta = EXERCISE_META[item.exercise] || { region: "lower", unit: "kg" };
+          if (meta.unit === "kg") {
+            if (meta.region === "lower") lowerVol += Number(item.volume) || 0;
+            else upperVol += Number(item.volume) || 0;
           }
+          if (!exGroups.has(item.exercise)) exGroups.set(item.exercise, []);
+          exGroups.get(item.exercise).push(item);
+        });
 
-          if (!mergedByExercise.has(r.exercise)) {
-            mergedByExercise.set(r.exercise, {
-              exercise: r.exercise,
-              unit: r.unit,
-              sets: []
-            });
-          }
-          mergedByExercise.get(r.exercise).sets.push(r);
-        }
+        const groupsHtml = Array.from(exGroups.entries()).map(([exName, list]) => {
+          const totalSets = list.reduce((acc, i) => acc + (Number(i.setsCount) || 0), 0);
+          const totalReps = list.reduce((acc, i) => acc + (Number(i.totalReps) || 0), 0);
+          const rowsHtml = list.map(i => `
+            <div class="merged-set-row">
+              <div class="merged-set-inline">
+                <span class="load-pill">${i.load} ${i.unit || "kg"}</span>
+                <span class="sets-detail-pill">${i.schemeText}</span>
+                ${i.note ? `<span class="set-note">${i.note}</span>` : ""}
+              </div>
+              <button type="button" class="danger-soft delete-record-btn" data-id="${i.id}">刪除</button>
+            </div>
+          `).join("");
 
-        const mergedCardsHtml = isExpanded
-          ? Array.from(mergedByExercise.values()).map(group => {
-              const totalSets = group.sets.reduce((sum, s) => sum + (Number(s.setsCount) || 0), 0);
-              const totalReps = group.sets.reduce((sum, s) => sum + (Number(s.totalReps) || 0), 0);
-
-              // 同項目不同重量列在同一列，並以 " + " 串接
-              const inlineChunksHtml = group.sets.map((s, idx) => `
-                ${idx > 0 ? `<span class="plus-joiner">+</span>` : ""}
-                <span class="merged-weight-chunk">
-                  <span class="load-pill">${s.load} ${s.unit}</span>
-                  <span class="sets-detail-pill">${s.schemeText}（${s.setsCount}組・${s.totalReps}下）</span>
-                </span>
-              `).join("");
-
-              const notesHtml = group.sets
-                .filter(s => s.note)
-                .map(s => `<span class="set-note">備註（${s.load}${s.unit}）：${s.note}</span>`)
-                .join("・");
-
-              const deleteBtnsHtml = group.sets.map((s, idx) => `
-                <button type="button" class="danger-soft delete-rec-btn" data-id="${s.id}" title="刪除 ${s.load} ${s.unit}（${s.schemeText}）">
-                  ${group.sets.length > 1 ? `刪 ${s.load}${s.unit} #${idx + 1}` : "刪除"}
-                </button>
-              `).join("");
-
-              return `
-                <div class="merged-exercise-card">
-                  <div class="merged-exercise-header">
-                    <span class="merged-exercise-title">${group.exercise}</span>
-                    <span class="merged-exercise-summary">合計 ${totalSets} 組・${totalReps} 下</span>
-                  </div>
-                  <div class="merged-sets-list">
-                    <div class="merged-set-row">
-                      <div class="merged-set-inline">
-                        ${inlineChunksHtml}
-                        ${notesHtml ? `<span class="set-note">${notesHtml}</span>` : ""}
-                      </div>
-                      <div class="row-delete-actions">${deleteBtnsHtml}</div>
-                    </div>
-                  </div>
-                </div>
-              `;
-            }).join("")
-          : "";
+          return `
+            <div class="merged-exercise-card">
+              <div class="merged-exercise-header">
+                <span class="merged-exercise-title">${exName}</span>
+                <span class="merged-exercise-summary">${totalSets} 組／${totalReps} 下</span>
+              </div>
+              <div class="merged-sets-list">${rowsHtml}</div>
+            </div>
+          `;
+        }).join("");
 
         return `
-          <article class="session-card ${venueClass} ${isExpanded ? "expanded" : ""}" data-session-key="${sess.key}">
-            <div class="session-header" data-toggle-key="${sess.key}">
+          <div class="session-card venue-${venueCls} ${isExpanded ? "expanded" : ""}" data-session-key="${s.key}">
+            <div class="session-header">
               <div class="session-meta-left">
-                <span class="session-date">${formatShortDate(sess.date)} (${sess.date})</span>
-                <span class="badge ${typeBadgeClass}">${sess.trainingType}</span>
-                <span class="badge ${venueBadgeClass}">${sess.venue}</span>
+                <span class="session-date">${s.date}</span>
+                <span class="badge badge-type-${typeCls}">${s.trainingType}</span>
+                <span class="badge badge-venue-${venueCls}">${s.venue}</span>
               </div>
               <div class="session-meta-right">
-                <span>${mergedByExercise.size} 項</span>
-                <span class="vol-chip vol-lower">下半身 ${lowerReps}下</span>
-                <span class="vol-chip vol-upper">上半身 ${upperReps}下</span>
-                <button type="button" class="toggle-session-btn" data-toggle-key="${sess.key}">${isExpanded ? "收合" : "展開"}</button>
+                ${lowerVol > 0 ? `<span class="vol-chip vol-lower">下肢 ${lowerVol.toLocaleString()} kg</span>` : ""}
+                ${upperVol > 0 ? `<span class="vol-chip vol-upper">上肢 ${upperVol.toLocaleString()} kg</span>` : ""}
+                <button type="button" class="toggle-session-btn">${isExpanded ? "收合" : "展開"}</button>
               </div>
             </div>
-            <div class="session-body">${mergedCardsHtml}</div>
-          </article>
+            <div class="session-body">${groupsHtml}</div>
+          </div>
         `;
       }).join("");
 
-      listEl.querySelectorAll("[data-toggle-key]").forEach(el => {
-        el.addEventListener("click", e => {
-          if (e.target.closest(".delete-rec-btn")) return;
-          const key = el.dataset.toggleKey;
-          if (!key) return;
-          if (expandedSessionKeys.has(key)) {
-            expandedSessionKeys.delete(key);
-          } else {
-            expandedSessionKeys.add(key);
-          }
+      container.querySelectorAll(".session-header").forEach(header => {
+        header.addEventListener("click", () => {
+          const card = header.closest(".session-card");
+          if (!card) return;
+          const key = card.getAttribute("data-session-key");
+          if (expandedSessionKeys.has(key)) expandedSessionKeys.delete(key);
+          else expandedSessionKeys.add(key);
           renderSessions();
         });
       });
 
-      listEl.querySelectorAll(".delete-rec-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.id;
-          const next = records.filter(r => r.id !== id);
-          saveLocalRecords(next);
+      container.querySelectorAll(".delete-record-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute("data-id");
+          records = records.filter(r => r.id !== id);
+          saveRecords();
           renderAll();
-          showToast("已刪除該筆紀錄");
+          showToast("已刪除紀錄");
         });
       });
     }
 
-    function updateSummaryText() {
-      const sessionCount = computeOverview()[3].count;
-      document.getElementById("recordSummaryText").textContent =
-        `共 ${records.length} 筆紀錄・${sessionCount} 個訓練場次`;
-    }
-
     function renderAll() {
-      syncFilterOptions();
+      updateCloudBadge();
+      refreshDateFilterOptions();
       renderOverview();
       renderVenueMax();
       renderSessions();
-      updateSummaryText();
     }
 
-    function initForm() {
-      const dateInput = document.getElementById("inputDate");
-      dateInput.value = new Date().toISOString().slice(0, 10);
+    // 雲端同步：上傳（含標題）
+    async function pushToCloud() {
+      const url = getCloudUrl();
+      if (!url) {
+        showToast("請先設定並儲存雲端網址");
+        return;
+      }
+      try {
+        const currentTitle = getAppTitle();
+        const payload = {
+          action: "save",
+          appTitle: currentTitle,
+          title: currentTitle,
+          records
+        };
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        showToast(`已上傳「${currentTitle}」與紀錄到雲端`);
+      } catch (err) {
+        showToast("上傳雲端失敗：" + (err.message || "網路錯誤"));
+      }
+    }
 
-      const typeSelect = document.getElementById("inputTrainingType");
-      const venueSelect = document.getElementById("inputVenue");
-
-      // 依目前選擇的「訓練日」與「場地」更新下拉選單顏色
-      const syncTypeSelectStyle = () => {
-        typeSelect.classList.remove(
-          "select-type-eccentric",
-          "select-type-explosive",
-          "select-type-endurance"
-        );
-        if (typeSelect.value === "爆發日") {
-          typeSelect.classList.add("select-type-explosive");
-        } else if (typeSelect.value === "耐力日") {
-          typeSelect.classList.add("select-type-endurance");
-        } else {
-          typeSelect.classList.add("select-type-eccentric");
+    // 雲端同步：下載（含標題）
+    async function pullFromCloud(silent = false) {
+      const url = getCloudUrl();
+      if (!url) {
+        if (!silent) showToast("請先設定並儲存雲端網址");
+        return;
+      }
+      try {
+        if (!silent) showToast("正在從雲端下載紀錄與標題...");
+        const sep = url.includes("?") ? "&" : "?";
+        const res = await fetch(`${url}${sep}action=load&t=${Date.now()}`, {
+          method: "GET",
+          cache: "no-store"
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rawText = await res.text();
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch (parseErr) {
+          throw new Error("雲端回傳非 JSON 格式，請確認 Apps Script 部署權限為「所有人」");
         }
-      };
 
-      const syncVenueSelectStyle = () => {
-        venueSelect.classList.remove("select-venue-tidal", "select-venue-aires");
-        if (venueSelect.value === "Tidal") {
-          venueSelect.classList.add("select-venue-tidal");
-        } else if (venueSelect.value === "愛力士") {
-          venueSelect.classList.add("select-venue-aires");
+        let syncedTitle = "";
+        let syncedRecords = null;
+
+        if (Array.isArray(data)) {
+          syncedRecords = data;
+        } else if (data && typeof data === "object") {
+          syncedTitle = data.appTitle ?? data.title ?? data.customTitle ?? "";
+          if (Array.isArray(data.records)) {
+            syncedRecords = data.records;
+          } else if (Array.isArray(data.data)) {
+            syncedRecords = data.data;
+          } else if (data.payload && Array.isArray(data.payload.records)) {
+            syncedRecords = data.payload.records;
+            if (!syncedTitle) syncedTitle = data.payload.appTitle ?? data.payload.title ?? "";
+          }
         }
+
+        if (typeof syncedTitle === "string" && syncedTitle.trim() !== "") {
+          applyAppTitle(syncedTitle.trim());
+        }
+
+        if (Array.isArray(syncedRecords)) {
+          records = syncedRecords;
+          saveRecords();
+        }
+
+        renderAll();
+
+        if (!silent) {
+          const cleanCloudTitle = typeof syncedTitle === "string" ? syncedTitle.trim() : "";
+          const titleMsg = cleanCloudTitle
+            ? `雲端標題「${cleanCloudTitle}」`
+            : "雲端未回傳標題（請更新 Apps Script）";
+          const countMsg = Array.isArray(syncedRecords) ? `${syncedRecords.length} 筆紀錄` : "本機紀錄";
+          showToast(`已下載：${titleMsg}、${countMsg}`);
+        }
+      } catch (err) {
+        if (!silent) showToast("下載雲端失敗：" + (err.message || "網路錯誤"));
+      }
+    }
+
+    function initEvents() {
+      // 標題點擊編輯
+      const titleDisplay = document.getElementById("appTitleDisplay");
+      const titleInput = document.getElementById("appTitleInput");
+      let isComposingTitle = false;
+
+      if (titleDisplay && titleInput) {
+        const startEditTitle = (e) => {
+          if (e) e.stopPropagation();
+          titleInput.value = getAppTitle();
+          titleDisplay.style.display = "none";
+          titleInput.style.display = "inline-block";
+          titleInput.focus();
+          titleInput.select();
+        };
+
+        const cancelEditTitle = () => {
+          titleInput.value = getAppTitle();
+          titleInput.style.display = "none";
+          titleDisplay.style.display = "inline-block";
+        };
+
+        const finishTitleEdit = () => {
+          if (titleInput.style.display === "none") return;
+          const nextTitle = String(titleInput.value || "").trim() || DEFAULT_TITLE;
+          applyAppTitle(nextTitle);
+          titleInput.style.display = "none";
+          titleDisplay.style.display = "inline-block";
+          showToast(`標題已改為「${nextTitle}」，請按「上傳本機紀錄到雲端」同步`);
+        };
+
+        titleDisplay.addEventListener("click", startEditTitle);
+        titleInput.addEventListener("compositionstart", () => {
+          isComposingTitle = true;
+        });
+        titleInput.addEventListener("compositionend", () => {
+          isComposingTitle = false;
+        });
+        titleInput.addEventListener("blur", () => {
+          if (!isComposingTitle) finishTitleEdit();
+        });
+        titleInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !isComposingTitle && !e.isComposing) {
+            e.preventDefault();
+            finishTitleEdit();
+          } else if (e.key === "Escape") {
+            e.preventDefault();
+            cancelEditTitle();
+          }
+        });
+      }
+
+      // 縮放控制
+      const applyZoom = () => {
+        const root = document.getElementById("zoomRoot");
+        root.style.zoom = previewScale;
+        document.getElementById("zoomValueText").textContent = `${Math.round(previewScale * 100)}%`;
       };
+      document.getElementById("zoomInBtn").addEventListener("click", () => {
+        previewScale = Math.min(1.4, Math.round((previewScale + 0.1) * 10) / 10);
+        applyZoom();
+      });
+      document.getElementById("zoomOutBtn").addEventListener("click", () => {
+        previewScale = Math.max(0.7, Math.round((previewScale - 0.1) * 10) / 10);
+        applyZoom();
+      });
 
-      typeSelect.addEventListener("change", syncTypeSelectStyle);
-      venueSelect.addEventListener("change", syncVenueSelectStyle);
-      syncTypeSelectStyle();
-      syncVenueSelectStyle();
+      // 更多選單
+      const moreBtn = document.getElementById("moreMenuBtn");
+      const moreDropdown = document.getElementById("moreMenuDropdown");
+      moreBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        moreDropdown.classList.toggle("open");
+      });
+      document.addEventListener("click", () => moreDropdown.classList.remove("open"));
 
+      // 匯出 / 匯入 / 重設
+      document.getElementById("exportJsonBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ appTitle: getAppTitle(), records }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `workout_records_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("已下載 JSON 存檔");
+      });
+      document.getElementById("importJsonBtn").addEventListener("click", () => {
+        document.getElementById("importJsonInput").click();
+      });
+      document.getElementById("importJsonInput").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (Array.isArray(parsed)) records = parsed;
+            else if (parsed && Array.isArray(parsed.records)) {
+              records = parsed.records;
+              if (parsed.appTitle) applyAppTitle(parsed.appTitle);
+            }
+            saveRecords();
+            renderAll();
+            showToast("已載入 JSON 檔案");
+          } catch (err) {
+            showToast("檔案格式錯誤");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+      document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+        records = getDefaultRecords();
+        saveRecords();
+        renderAll();
+        showToast("已重設為預設範例紀錄");
+      });
+
+      // 新增表單
       const exSelect = document.getElementById("inputExercise");
-      exSelect.innerHTML = EXERCISES.map(ex => `<option value="${ex.name}">${ex.name}</option>`).join("");
-
-      const loadLabel = document.getElementById("loadLabel");
       const updateLoadLabel = () => {
-        const meta = EXERCISE_META[exSelect.value];
-        loadLabel.textContent = meta?.unit === "cm" ? "高度 (cm)" : "重量 (kg)";
+        const meta = EXERCISE_META[exSelect.value] || { unit: "kg" };
+        document.getElementById("loadLabel").textContent = meta.unit === "cm" ? "高度 (cm)" : "重量 (kg)";
       };
       exSelect.addEventListener("change", updateLoadLabel);
-      updateLoadLabel();
+      document.getElementById("inputTrainingType").addEventListener("change", updateFormSelectColors);
+      document.getElementById("inputVenue").addEventListener("change", updateFormSelectColors);
 
-      document.getElementById("addRecordForm").addEventListener("submit", e => {
+      document.getElementById("addRecordForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const date = document.getElementById("inputDate").value;
-        const trainingType = document.getElementById("inputTrainingType").value;
+        const type = document.getElementById("inputTrainingType").value;
         const venue = document.getElementById("inputVenue").value;
-        const exercise = document.getElementById("inputExercise").value;
+        const ex = document.getElementById("inputExercise").value;
         const load = document.getElementById("inputLoad").value;
         const scheme = document.getElementById("inputScheme").value;
         const note = document.getElementById("inputNote").value;
+        if (!date || !load || !scheme) return;
 
-        if (!date || load === "" || !scheme.trim()) return;
-
-        const newRec = createRecord(date, trainingType, venue, exercise, load, scheme, note);
-        saveLocalRecords([newRec, ...records]);
-        expandedSessionKeys.add(getSessionKey(newRec));
-        hasInitializedExpandedSessions = true;
+        const rec = createRecord(date, type, venue, ex, load, scheme, note);
+        records.unshift(rec);
+        expandedSessionKeys.add(`${date}|${type}|${venue}`);
+        saveRecords();
+        renderAll();
         document.getElementById("inputScheme").value = "";
         document.getElementById("inputNote").value = "";
-        renderAll();
-        showToast(`已新增 ${exercise}（同場次同項目已自動合併）`);
-      });
-    }
-
-    function initFilters() {
-      document.getElementById("filterDateSelect").addEventListener("change", e => {
-        selectedDateFilter = e.target.value;
-        renderSessions();
+        showToast("已新增紀錄");
       });
 
-      document.getElementById("filterTypeSelect").addEventListener("change", e => {
-        selectedTypeFilter = e.target.value;
-        renderAll();
-      });
-
-      document.getElementById("filterVenueSelect").addEventListener("change", e => {
-        selectedVenueFilter = e.target.value;
-        if (selectedMaxKey && !selectedMaxKey.startsWith(`${selectedVenueFilter}__`)) {
-          selectedMaxKey = "";
-        }
-        renderAll();
-      });
-
-      document.getElementById("filterExerciseSelect").addEventListener("change", e => {
-        selectedExerciseFilter = e.target.value;
-        if (selectedMaxKey && !selectedMaxKey.endsWith(`__${selectedExerciseFilter}`)) {
-          selectedMaxKey = "";
-        }
-        renderAll();
-      });
-
-      document.getElementById("filterKeywordInput").addEventListener("input", e => {
-        keywordFilter = e.target.value;
-        renderSessions();
-      });
-
+      // 篩選器
+      document.getElementById("filterDateSelect").addEventListener("change", (e) => { selectedDateFilter = e.target.value; renderAll(); });
+      document.getElementById("filterTypeSelect").addEventListener("change", (e) => { selectedTypeFilter = e.target.value; renderAll(); });
+      document.getElementById("filterVenueSelect").addEventListener("change", (e) => { selectedVenueFilter = e.target.value; selectedMaxKey = ""; renderAll(); });
+      document.getElementById("filterExerciseSelect").addEventListener("change", (e) => { selectedExerciseFilter = e.target.value; selectedMaxKey = ""; renderAll(); });
+      document.getElementById("filterKeywordInput").addEventListener("input", (e) => { keywordFilter = e.target.value; renderSessions(); });
       document.getElementById("clearFiltersBtn").addEventListener("click", () => {
-        selectedDateFilter = "";
-        selectedTypeFilter = "";
-        selectedVenueFilter = "";
-        selectedExerciseFilter = "";
-        keywordFilter = "";
-        selectedMaxKey = "";
+        selectedDateFilter = ""; selectedTypeFilter = ""; selectedVenueFilter = ""; selectedExerciseFilter = ""; keywordFilter = ""; selectedMaxKey = "";
         document.getElementById("filterDateSelect").value = "";
         document.getElementById("filterTypeSelect").value = "";
         document.getElementById("filterVenueSelect").value = "";
         document.getElementById("filterExerciseSelect").value = "";
         document.getElementById("filterKeywordInput").value = "";
         renderAll();
-        showToast("已清除所有篩選");
-      });
-    }
-
-    function initZoom() {
-      const root = document.getElementById("zoomRoot");
-      const label = document.getElementById("zoomValueText");
-      const applyZoom = () => {
-        root.style.zoom = String(previewScale);
-        label.textContent = `${Math.round(previewScale * 100)}%`;
-      };
-
-      document.getElementById("zoomOutBtn").addEventListener("click", () => {
-        previewScale = Math.max(0.75, Number((previewScale - 0.05).toFixed(2)));
-        applyZoom();
       });
 
-      document.getElementById("zoomInBtn").addEventListener("click", () => {
-        previewScale = Math.min(1.3, Number((previewScale + 0.05).toFixed(2)));
-        applyZoom();
-      });
-    }
-
-    async function pushToCloud() {
-      const url = getCloudUrl();
-      if (!url) {
-        showToast("請先在「雲端設定」輸入 Web App URL");
-        return;
-      }
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "push", records })
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const nowTime = new Date().toLocaleTimeString("zh-TW", { hour12: false });
-      updateCloudStatusBadge(`已同步 ${nowTime}`);
-      showToast("已推送目前紀錄到雲端");
-    }
-
-    async function pullFromCloud() {
-      const url = getCloudUrl();
-      if (!url) {
-        showToast("請先在「雲端設定」輸入 Web App URL");
-        return;
-      }
-      const res = await fetch(`${url}?action=pull`, { method: "GET" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      const incoming = Array.isArray(data) ? data : data.records;
-      if (!Array.isArray(incoming)) throw new Error("雲端回傳格式不正確");
-
-      const normalized = incoming.map(r =>
-        createRecord(
-          r.date,
-          r.trainingType,
-          r.venue,
-          r.exercise,
-          r.load,
-          r.schemeText,
-          r.note || ""
-        )
-      );
-      saveLocalRecords(normalized);
-      renderAll();
-      showToast(`已從雲端拉取 ${normalized.length} 筆紀錄`);
-    }
-
-    function initCloudAndReset() {
-      const modal = document.getElementById("cloudModal");
-      const urlInput = document.getElementById("gasUrlInput");
-      const moreBtn = document.getElementById("moreMenuBtn");
-      const moreDropdown = document.getElementById("moreMenuDropdown");
-      const exportBtn = document.getElementById("exportJsonBtn");
-      const importBtn = document.getElementById("importJsonBtn");
-      const fileInput = document.getElementById("importJsonInput");
-
-      const closeMoreMenu = () => {
-        if (!moreDropdown || !moreBtn) return;
-        moreDropdown.classList.remove("open");
-        moreBtn.setAttribute("aria-expanded", "false");
-      };
-
-      if (moreBtn && moreDropdown) {
-        moreBtn.addEventListener("click", e => {
-          e.stopPropagation();
-          const willOpen = !moreDropdown.classList.contains("open");
-          moreDropdown.classList.toggle("open", willOpen);
-          moreBtn.setAttribute("aria-expanded", String(willOpen));
-        });
-
-        document.addEventListener("click", e => {
-          if (!e.target.closest(".more-menu-wrap")) {
-            closeMoreMenu();
-          }
-        });
-      }
-
-      if (exportBtn) {
-        exportBtn.addEventListener("click", () => {
-          closeMoreMenu();
-          try {
-            const payload = {
-              title: getCustomTitle(),
-              exportedAt: new Date().toISOString(),
-              records
-            };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            const today = new Date().toISOString().slice(0, 10);
-            a.href = url;
-            a.download = `workout-records-${today}.json`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast(`已儲存 ${records.length} 筆訓練紀錄檔案`);
-          } catch (err) {
-            showToast(`儲存檔案失敗：${err.message}`);
-          }
-        });
-      }
-
-      if (importBtn && fileInput) {
-        importBtn.addEventListener("click", () => {
-          closeMoreMenu();
-          fileInput.value = "";
-          fileInput.click();
-        });
-
-        fileInput.addEventListener("change", async e => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-
-          try {
-            const text = await file.text();
-            const parsed = JSON.parse(text);
-            const rawList = Array.isArray(parsed) ? parsed : parsed.records;
-            if (!Array.isArray(rawList)) {
-              throw new Error("檔案格式不符，找不到 records 陣列");
-            }
-
-            const normalized = rawList
-              .filter(r => r && r.date && r.exercise && r.schemeText !== undefined)
-              .map(r =>
-                createRecord(
-                  r.date,
-                  r.trainingType || "離心日",
-                  r.venue || "Tidal",
-                  r.exercise,
-                  r.load ?? 0,
-                  r.schemeText,
-                  r.note || ""
-                )
-              );
-
-            if (normalized.length === 0) {
-              throw new Error("檔案中沒有有效的訓練紀錄");
-            }
-
-            if (parsed && typeof parsed.title === "string" && parsed.title.trim()) {
-              saveCustomTitle(parsed.title.trim());
-            }
-
-            saveLocalRecords(normalized);
-            hasInitializedExpandedSessions = false;
-            renderAll();
-            showToast(`已載入 ${normalized.length} 筆訓練紀錄`);
-          } catch (err) {
-            showToast(`載檔失敗：${err.message}`);
-          }
-        });
-      }
-
+      // 雲端設定 Modal
+      const cloudModal = document.getElementById("cloudModal");
       const pullConfirmBox = document.getElementById("cloudPullConfirmBox");
-      const pullConfirmText = document.getElementById("cloudPullConfirmText");
       const pushConfirmBox = document.getElementById("cloudPushConfirmBox");
-      const pushConfirmText = document.getElementById("cloudPushConfirmText");
-
-      const closeAllCloudConfirmBoxes = () => {
-        if (pullConfirmBox) pullConfirmBox.classList.remove("open");
-        if (pushConfirmBox) pushConfirmBox.classList.remove("open");
+      const closeModal = () => {
+        cloudModal.classList.remove("open");
+        pullConfirmBox.classList.remove("open");
+        pushConfirmBox.classList.remove("open");
       };
-
-      document.getElementById("pushToCloudBtn").addEventListener("click", () => {
-        setCloudUrl(urlInput.value);
-        if (!getCloudUrl()) {
-          showToast("請先在「雲端設定」輸入 Web App URL");
-          return;
-        }
-        const willOpen = !pushConfirmBox.classList.contains("open");
-        closeAllCloudConfirmBoxes();
-        if (willOpen) {
-          pushConfirmText.innerHTML = `<strong>確定要「⬆ 上傳本機紀錄到雲端」嗎？</strong><br />即將上傳這台裝置目前共 <strong>${records.length}</strong> 筆紀錄，並覆蓋雲端試算表內容。`;
-          pushConfirmBox.classList.add("open");
-        }
-      });
-
-      document.getElementById("cancelPushConfirmBtn").addEventListener("click", () => {
-        pushConfirmBox.classList.remove("open");
-      });
-
-      document.getElementById("confirmPushBtn").addEventListener("click", async () => {
-        pushConfirmBox.classList.remove("open");
-        setCloudUrl(urlInput.value);
-        try {
-          await pushToCloud();
-        } catch (err) {
-          showToast(`上傳失敗：${err.message}`);
-        }
-      });
-
-      document.getElementById("pullFromCloudBtn").addEventListener("click", () => {
-        setCloudUrl(urlInput.value);
-        if (!getCloudUrl()) {
-          showToast("請先在「雲端設定」輸入 Web App URL");
-          return;
-        }
-        const willOpen = !pullConfirmBox.classList.contains("open");
-        closeAllCloudConfirmBoxes();
-        if (willOpen) {
-          pullConfirmText.innerHTML = `<strong>確定要「⬇ 下載雲端紀錄到此裝置」嗎？</strong><br />雲端紀錄會覆蓋這台裝置目前的 <strong>${records.length}</strong> 筆本機紀錄。`;
-          pullConfirmBox.classList.add("open");
-        }
-      });
-
-      document.getElementById("cancelPullConfirmBtn").addEventListener("click", () => {
-        pullConfirmBox.classList.remove("open");
-      });
-
-      document.getElementById("confirmPullBtn").addEventListener("click", async () => {
-        pullConfirmBox.classList.remove("open");
-        setCloudUrl(urlInput.value);
-        try {
-          await pullFromCloud();
-          modal.classList.remove("open");
-        } catch (err) {
-          showToast(`下載失敗：${err.message}`);
-        }
-      });
-
       document.getElementById("openCloudModalBtn").addEventListener("click", () => {
-        closeAllCloudConfirmBoxes();
-        urlInput.value = getCloudUrl();
-        modal.classList.add("open");
+        document.getElementById("gasUrlInput").value = getCloudUrl();
+        cloudModal.classList.add("open");
       });
-
-      document.getElementById("closeCloudModalBtn").addEventListener("click", () => {
-        closeAllCloudConfirmBoxes();
-        modal.classList.remove("open");
+      document.getElementById("closeCloudModalBtn").addEventListener("click", closeModal);
+      document.getElementById("saveCloudUrlBtn").addEventListener("click", () => {
+        const val = document.getElementById("gasUrlInput").value.trim();
+        localStorage.setItem(CLOUD_URL_KEY, val);
+        updateCloudBadge();
+        showToast("已儲存雲端網址設定");
       });
-
-      modal.addEventListener("click", e => {
-        if (e.target === modal) {
-          closeAllCloudConfirmBoxes();
-          modal.classList.remove("open");
-        }
+      document.getElementById("pullFromCloudBtn").addEventListener("click", () => {
+        pushConfirmBox.classList.remove("open");
+        pullConfirmBox.classList.add("open");
       });
-
-      document.getElementById("resetDefaultBtn").addEventListener("click", () => {
-        closeMoreMenu();
-        saveLocalRecords([...DEFAULT_RECORDS]);
-        hasInitializedExpandedSessions = false;
-        renderAll();
-        showToast("已重設為整合後的預設紀錄");
+      document.getElementById("cancelPullConfirmBtn").addEventListener("click", () => pullConfirmBox.classList.remove("open"));
+      document.getElementById("confirmPullBtn").addEventListener("click", () => {
+        pullConfirmBox.classList.remove("open");
+        pullFromCloud(false);
+      });
+      document.getElementById("pushToCloudBtn").addEventListener("click", () => {
+        pullConfirmBox.classList.remove("open");
+        pushConfirmBox.classList.add("open");
+      });
+      document.getElementById("cancelPushConfirmBtn").addEventListener("click", () => pushConfirmBox.classList.remove("open"));
+      document.getElementById("confirmPushBtn").addEventListener("click", () => {
+        pushConfirmBox.classList.remove("open");
+        pushToCloud();
       });
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      initEditableTitle();
-      updateCloudStatusBadge();
-      records = loadLocalRecords();
-      initForm();
-      initFilters();
-      initZoom();
-      initCloudAndReset();
+      applyAppTitle(getAppTitle());
+      populateSelectOptions();
+      document.getElementById("inputDate").value = new Date().toISOString().slice(0, 10);
+      updateFormSelectColors();
+      records = loadRecords();
+      initEvents();
       renderAll();
+      if (getCloudUrl()) {
+        pullFromCloud(true);
+      }
     });
   </script>
 </body>
