@@ -192,13 +192,13 @@
     .sum-card.end .sum-label { color: var(--green); }
     .sum-card.all .sum-label { color: var(--blue); }
     .sum-num { font-size: 1.5rem; font-weight: 800; margin: 4px 0 2px; }
-    .sum-sub { font-size: 0.78rem; color: var(--muted); }
-
-    .section-head-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+    .sum-sub { font-size: 0.78rem; color: var(--muted); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .sum-chip { font-size: 0.72rem; font-weight: 700; padding: 1px 6px; border-radius: 999px; line-height: 1.3; }
+    .sum-chip.ecc { background: #ede9fe; color: #6d28d9; }
+    .sum-chip.exp { background: #ffe4e6; color: #be123c; }
+    .sum-chip.end { background: #d1fae5; color: #047857; }
+    .sum-chip.venue-air { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+    .sum-chip.venue-tidal { background: #cffafe; color: #0e7490; border: 1px solid #67e8f9; }
       flex-wrap: wrap;
       margin-bottom: 10px;
     }
@@ -287,7 +287,12 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-    .filters select, .filters input { width: auto; min-width: 130px; padding: 7px 10px; font-size: 0.84rem; }
+    .filters select, .filters input { width: auto; min-width: 130px; padding: 7px 10px; font-size: 0.84rem; font-weight: 700; transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease; }
+    .filters select.flt-type-ecc { background: #ede9fe; color: #6d28d9; border-color: #8b5cf6; }
+    .filters select.flt-type-exp { background: #ffe4e6; color: #be123c; border-color: #f43f5e; }
+    .filters select.flt-type-end { background: #d1fae5; color: #047857; border-color: #10b981; }
+    .filters select.flt-venue-air { background: #fef3c7; color: #b45309; border-color: #f59e0b; }
+    .filters select.flt-venue-tidal { background: #cffafe; color: #0e7490; border-color: #06b6d4; }
 
     .session-card {
       border: 1px solid var(--border);
@@ -316,7 +321,8 @@
     }
     .tag.exp { background: #ffe4e6; color: #be123c; }
     .tag.end { background: #d1fae5; color: #047857; }
-    .tag.venue { background: #e0f2fe; color: #0369a1; }
+    .tag.venue-air { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+    .tag.venue-tidal { background: #cffafe; color: #0e7490; border: 1px solid #67e8f9; }
     .vol-pill { font-size: 0.76rem; font-weight: 700; padding: 2px 8px; border-radius: 7px; background: #ecfdf5; color: #047857; }
 
     .ex-block { margin-bottom: 10px; }
@@ -336,6 +342,32 @@
     .set-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .load-chip { background: #fef3c7; color: #92400e; font-weight: 800; padding: 2px 7px; border-radius: 6px; font-size: 0.78rem; }
     .scheme-chip { background: #e2e8f0; color: #1e293b; font-weight: 700; padding: 2px 7px; border-radius: 6px; font-size: 0.78rem; }
+
+    /* 新增訓練表單：彩色切換按鈕 */
+    .color-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .color-pills.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pill-btn {
+      padding: 7px 6px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      transition: all 0.14s ease;
+    }
+    .pill-btn:hover { background: var(--surface-2); }
+    .pill-btn.ecc.active { background: #ede9fe; color: #6d28d9; border-color: #8b5cf6; box-shadow: 0 0 0 2px rgba(124,58,237,0.16); }
+    .pill-btn.exp.active { background: #ffe4e6; color: #be123c; border-color: #f43f5e; box-shadow: 0 0 0 2px rgba(225,29,72,0.16); }
+    .pill-btn.end.active { background: #d1fae5; color: #047857; border-color: #10b981; box-shadow: 0 0 0 2px rgba(5,150,105,0.16); }
+    .pill-btn.air.active { background: #fef3c7; color: #b45309; border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245,158,11,0.18); }
+    .pill-btn.tidal.active { background: #cffafe; color: #0e7490; border-color: #06b6d4; box-shadow: 0 0 0 2px rgba(6,182,212,0.18); }
 
     .backdrop {
       display: none;
@@ -436,7 +468,12 @@
           </div>
           <div class="field">
             <label for="fType">訓練日</label>
-            <select id="fType">
+            <div class="color-pills" id="typePills">
+              <button type="button" class="pill-btn ecc active" data-val="離心日">離心日</button>
+              <button type="button" class="pill-btn exp" data-val="爆發日">爆發日</button>
+              <button type="button" class="pill-btn end" data-val="耐力日">耐力日</button>
+            </div>
+            <select id="fType" style="display:none;">
               <option value="離心日">離心日</option>
               <option value="爆發日">爆發日</option>
               <option value="耐力日">耐力日</option>
@@ -444,7 +481,11 @@
           </div>
           <div class="field">
             <label for="fVenue">場地</label>
-            <select id="fVenue">
+            <div class="color-pills two" id="venuePills">
+              <button type="button" class="pill-btn tidal active" data-val="Tidal">Tidal</button>
+              <button type="button" class="pill-btn air" data-val="愛力士">愛力士</button>
+            </div>
+            <select id="fVenue" style="display:none;">
               <option value="Tidal">Tidal</option>
               <option value="愛力士">愛力士</option>
             </select>
@@ -495,6 +536,7 @@
     </section>
   </div>
 
+  <!-- 雲端設定 Modal -->
   <div id="cloudBackdrop" class="backdrop">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -517,10 +559,27 @@
     </div>
   </div>
 
+  <!-- 修改標題 Modal -->
+  <div id="titleBackdrop" class="backdrop">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>修改標題</strong>
+        <button type="button" id="closeTitleBtn">✕</button>
+      </div>
+      <div class="field">
+        <label for="titleInput">新標題</label>
+        <input type="text" id="titleInput" placeholder="輸入標題" />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" id="cancelTitleBtn">取消</button>
+        <button type="button" class="primary" id="saveTitleBtn">儲存標題</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
-    const LIVE_SOURCE_URL = "https://jay-chan-fly.github.io/Workhard/";
     const EXERCISES = [
       { name: "左腳腿推", unit: "kg", group: "lower" },
       { name: "雙腳腿推", unit: "kg", group: "lower" },
@@ -530,8 +589,8 @@
       { name: "站姿右屈腿", unit: "kg", group: "lower" },
       { name: "原地彈跳", unit: "cm", group: "lower" },
       { name: "原地落下", unit: "cm", group: "lower" },
-      { name: "平胸", unit: "kg", group: "upper" },
       { name: "上胸", unit: "kg", group: "upper" },
+      { name: "平胸", unit: "kg", group: "upper" },
       { name: "擴胸", unit: "kg", group: "upper" },
       { name: "拉背", unit: "kg", group: "upper" },
       { name: "腹部（槓片）", unit: "kg", group: "upper" }
@@ -548,46 +607,46 @@
         { id: "2026-12-16_離心日_Tidal_擴胸_25_15+10_gom3q", date: "2026-12-16", trainingType: "離心日", venue: "Tidal", exercise: "擴胸", load: 25, unit: "kg", schemeText: "15+10", setsCount: 2, totalReps: 25, volume: 625, note: "" },
         { id: "2026-12-16_離心日_Tidal_左腳腿推_40_13+10+8_hzcth", date: "2026-12-16", trainingType: "離心日", venue: "Tidal", exercise: "左腳腿推", load: 40, unit: "kg", schemeText: "13+10+8", setsCount: 3, totalReps: 31, volume: 1240, note: "" },
         { id: "2026-12-16_離心日_Tidal_雙腳腿推_60_15+15_0u0lp", date: "2026-12-16", trainingType: "離心日", venue: "Tidal", exercise: "雙腳腿推", load: 60, unit: "kg", schemeText: "15+15", setsCount: 2, totalReps: 30, volume: 1800, note: "" },
-        { id: "2026-12-12_離心日_愛力士_左腳腿推_20_12+10+10_eonh8", date: "2026-12-12", trainingType: "離心日", venue: "愛力士", "exercise": "左腳腿推", load: 20, unit: "kg", schemeText: "12+10+10", setsCount: 3, totalReps: 32, volume: 640, note: "單腿推；忘記漸進" },
-        { id: "2026-12-12_離心日_愛力士_雙腳腿推_30_12×2_omcv8", date: "2026-12-12", trainingType: "離心日", venue: "愛力士", "exercise": "雙腳腿推", load: 30, unit: "kg", schemeText: "12×2", setsCount: 2, totalReps: 24, volume: 720, note: "雙腿推" },
-        { id: "2026-12-12_離心日_愛力士_左腳腿伸_40_12+10+8_r64k5", date: "2026-12-12", trainingType: "離心日", venue: "愛力士", "exercise": "左腳腿伸", load: 40, unit: "kg", schemeText: "12+10+8", setsCount: 3, totalReps: 30, volume: 1200, note: "單腿伸" },
-        { id: "2026-12-12_離心日_愛力士_雙腳腿伸_65_9×2_dbzp8", date: "2026-12-12", trainingType: "離心日", venue: "愛力士", "exercise": "雙腳腿伸", load: 65, unit: "kg", schemeText: "9×2", setsCount: 2, totalReps: 18, volume: 1170, note: "雙腿伸" },
-        { id: "2026-12-12_離心日_愛力士_平胸_30_15×3_muu9n", date: "2026-12-12", trainingType: "離心日", venue: "愛力士", "exercise": "平胸", load: 30, unit: "kg", schemeText: "15×3", setsCount: 3, totalReps: 45, volume: 1350, note: "Vertical Chest" },
-        { id: "2026-12-12_離心日_愛力士_上胸_30_12×2+10_augds", date: "2026-12-12", trainingType: "離心日", venue: "愛力士", "exercise": "上胸", load: 30, unit: "kg", schemeText: "12×2+10", setsCount: 3, totalReps: 34, volume: 1020, note: "" },
-        { id: "2026-12-09_離心日_Tidal_左腳腿伸_35_12+8+6_u4kp0", date: "2026-12-09", trainingType: "離心日", venue: "Tidal", "exercise": "左腳腿伸", load: 35, unit: "kg", schemeText: "12+8+6", setsCount: 3, totalReps: 26, volume: 910, note: "單腳腿伸" },
-        { id: "2026-12-09_離心日_Tidal_雙腳腿伸_55_8+6_tt2rz", date: "2026-12-09", trainingType: "離心日", venue: "Tidal", "exercise": "雙腳腿伸", load: 55, unit: "kg", schemeText: "8+6", setsCount: 2, totalReps: 14, volume: 770, note: "" },
-        { id: "2026-12-09_離心日_Tidal_左腳腿推_40_10+8+6_8ynxq", date: "2026-12-09", trainingType: "離心日", venue: "Tidal", "exercise": "左腳腿推", load: 40, unit: "kg", schemeText: "10+8+6", setsCount: 3, totalReps: 24, volume: 960, note: "單腳腿推" },
-        { id: "2026-12-09_離心日_Tidal_雙腳腿推_50_15_rk7c4", date: "2026-12-09", trainingType: "離心日", venue: "Tidal", "exercise": "雙腳腿推", load: 50, unit: "kg", schemeText: "15", setsCount: 1, totalReps: 15, volume: 750, note: "" },
-        { id: "2026-12-09_離心日_Tidal_雙腳腿推_60_15_17gby", date: "2026-12-09", trainingType: "離心日", venue: "Tidal", "exercise": "雙腳腿推", load: 60, unit: "kg", schemeText: "15", setsCount: 1, totalReps: 15, volume: 900, note: "" },
-        { id: "2026-12-05_爆發日_愛力士_雙腳腿推_30_2×15_c26qg", date: "2026-12-05", trainingType: "爆發日", venue: "愛力士", "exercise": "雙腳腿推", load: 30, unit: "kg", schemeText: "2×15", setsCount: 2, totalReps: 30, volume: 900, note: "腿推（雙腳）" },
-        { id: "2026-12-05_爆發日_愛力士_左腳腿推_20_3×8_hi8hn", date: "2026-12-05", trainingType: "爆發日", venue: "愛力士", "exercise": "左腳腿推", load: 20, unit: "kg", schemeText: "3×8", setsCount: 3, totalReps: 24, volume: 480, note: "腿推（單腳）" },
-        { id: "2026-12-05_爆發日_愛力士_擴胸_20_12×2+10_3pmii", date: "2026-12-05", trainingType: "爆發日", venue: "愛力士", "exercise": "擴胸", load: 20, unit: "kg", schemeText: "12×2+10", setsCount: 3, totalReps: 34, volume: 680, note: "" },
-        { id: "2026-12-05_爆發日_愛力士_雙腳腿伸_65_2×12_ke0fh", date: "2026-12-05", trainingType: "爆發日", venue: "愛力士", "exercise": "雙腳腿伸", load: 65, unit: "kg", schemeText: "2×12", setsCount: 2, totalReps: 24, volume: 1560, note: "" },
-        { id: "2026-12-05_爆發日_愛力士_左腳腿伸_40_15+15+13_tyjcw", date: "2026-12-05", trainingType: "爆發日", venue: "愛力士", "exercise": "左腳腿伸", load: 40, unit: "kg", schemeText: "15+15+13", setsCount: 3, totalReps: 43, volume: 1720, note: "單腳腿伸" },
-        { id: "2026-12-05_爆發日_愛力士_平胸_30_15×3_1yc7x", date: "2026-12-05", trainingType: "爆發日", venue: "愛力士", "exercise": "平胸", load: 30, unit: "kg", schemeText: "15×3", setsCount: 3, totalReps: 45, volume: 1350, note: "Vertical chest" },
-        { id: "2026-11-29_耐力日_愛力士_上胸_30_3×10_k8132", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", "exercise": "上胸", load: 30, unit: "kg", schemeText: "3×10", setsCount: 3, totalReps: 30, volume: 900, note: "" },
-        { id: "2026-11-29_耐力日_愛力士_平胸_30_12×3_2sdnl", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", "exercise": "平胸", load: 30, unit: "kg", schemeText: "12×3", setsCount: 3, totalReps: 36, volume: 1080, note: "Vertical chest" },
-        { id: "2026-11-29_耐力日_愛力士_擴胸_20_12×2+8_dzoc1", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", "exercise": "擴胸", load: 20, unit: "kg", schemeText: "12×2+8", setsCount: 3, totalReps: 32, volume: 640, note: "" },
-        { id: "2026-11-29_耐力日_愛力士_原地彈跳_60_10_hvoou", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", "exercise": "原地彈跳", load: 60, unit: "cm", schemeText: "10", setsCount: 1, totalReps: 10, volume: 0, note: "60cm ×10" },
-        { id: "2026-11-29_耐力日_愛力士_原地落下_60_10_3lmgq", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", "exercise": "原地落下", load: 60, unit: "cm", schemeText: "10", setsCount: 1, totalReps: 10, volume: 0, note: "60cm ×10" },
-        { id: "2026-11-29_耐力日_愛力士_站姿左屈腿_20_12+8+8_k158m", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", "exercise": "站姿左屈腿", load: 20, unit: "kg", schemeText: "12+8+8", setsCount: 3, totalReps: 28, volume: 560, note: "站姿左/右腳屈腿（1×12、8×2）" },
-        { id: "2026-11-29_耐力日_愛力士_站姿右屈腿_20_12+8+8_75p81", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", "exercise": "站姿右屈腿", load: 20, unit: "kg", schemeText: "12+8+8", setsCount: 3, totalReps: 28, volume: 560, note: "站姿左/右腳屈腿（1×12、8×2）" },
-        { id: "2026-11-29_耐力日_愛力士_雙腳腿伸_55_20×2_50sht", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", "exercise": "雙腳腿伸", load: 55, unit: "kg", schemeText: "20×2", setsCount: 2, totalReps: 40, volume: 2200, note: "" },
-        { id: "2026-11-29_耐力日_愛力士_左腳腿伸_35_25+20+15_d8ufs", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", "exercise": "左腳腿伸", load: 35, unit: "kg", schemeText: "25+20+15", setsCount: 3, totalReps: 60, volume: 2100, note: "單腳腿伸" },
-        { id: "2026-11-12_耐力日_Tidal_雙腳腿推_45_3×20_zaj3z", date: "2026-11-12", trainingType: "耐力日", venue: "Tidal", "exercise": "雙腳腿推", load: 45, unit: "kg", schemeText: "3×20", setsCount: 3, totalReps: 60, volume: 2700, note: "" },
-        { id: "2026-11-12_耐力日_Tidal_雙腳腿推_30_20×3_ro5qj", date: "2026-11-12", trainingType: "耐力日", venue: "Tidal", "exercise": "雙腳腿推", load: 30, unit: "kg", schemeText: "20×3", setsCount: 3, totalReps: 60, volume: 1800, note: "腿推（更正）" },
-        { id: "2026-11-12_耐力日_Tidal_左腳腿伸_30_20×3_viwee", date: "2026-11-12", trainingType: "耐力日", venue: "Tidal", "exercise": "左腳腿伸", load: 30, unit: "kg", schemeText: "20×3", setsCount: 3, totalReps: 60, volume: 1800, note: "單腿腿伸 (30kg)" },
-        { id: "2026-11-12_耐力日_Tidal_雙腳腿伸_55_2×20_0r75o", date: "2026-11-12", trainingType: "耐力日", venue: "Tidal", "exercise": "雙腳腿伸", load: 55, unit: "kg", schemeText: "2×20", setsCount: 2, totalReps: 40, volume: 2200, note: "" },
-        { id: "2026-11-12_耐力日_Tidal_左腳腿伸_35_25+20+15_nygjr", date: "2026-11-12", trainingType: "耐力日", venue: "Tidal", "exercise": "左腳腿伸", load: 35, unit: "kg", schemeText: "25+20+15", setsCount: 3, totalReps: 60, volume: 2100, note: "單腿腿伸；可能需要降重量" },
-        { id: "2026-11-07_爆發日_愛力士_站姿左屈腿_20_12+12+8_2onmf", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", "exercise": "站姿左屈腿", load: 20, unit: "kg", schemeText: "12+12+8", setsCount: 3, totalReps: 32, volume: 640, note: "2×12, 8×1" },
-        { id: "2026-11-07_爆發日_愛力士_站姿右屈腿_20_12+12+8_pe476", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", "exercise": "站姿右屈腿", load: 20, unit: "kg", schemeText: "12+12+8", setsCount: 3, totalReps: 32, volume: 640, note: "新增一組站姿右屈腿" },
-        { id: "2026-11-07_爆發日_愛力士_腹部（槓片）_20_8+8+6_bwfd0", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", "exercise": "腹部（槓片）", load: 20, unit: "kg", schemeText: "8+8+6", setsCount: 3, totalReps: 22, volume: 440, note: "" },
-        { id: "2026-11-07_爆發日_愛力士_腹部（槓片）_15_6+6_mbjeq", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", "exercise": "腹部（槓片）", load: 15, unit: "kg", schemeText: "6+6", setsCount: 2, totalReps: 12, volume: 180, note: "" },
-        { id: "2026-11-07_爆發日_愛力士_上胸_30_12+12+10+8_fyr3d", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", "exercise": "上胸", load: 30, unit: "kg", schemeText: "12+12+10+8", setsCount: 4, totalReps: 42, volume: 1260, note: "12×2, 10+8" },
-        { id: "2026-11-07_爆發日_愛力士_拉背_30_12+10+8+8_xf4ko", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", "exercise": "拉背", load: 30, unit: "kg", schemeText: "12+10+8+8", setsCount: 4, totalReps: 38, volume: 1140, note: "12+10+8×2" },
-        { id: "2026-11-07_爆發日_愛力士_平胸_30_4×12_8obws", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", "exercise": "平胸", load: 30, unit: "kg", schemeText: "4×12", setsCount: 4, totalReps: 48, volume: 1440, note: "" },
-        { id: "2026-11-07_爆發日_愛力士_左腳腿伸_40_2×15_4wa4f", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", "exercise": "左腳腿伸", load: 40, unit: "kg", schemeText: "2×15", setsCount: 2, totalReps: 30, volume: 1200, note: "單腳腿伸" },
-        { id: "2026-11-07_爆發日_愛力士_左腳腿伸_35_1×15_54evg", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", "exercise": "左腳腿伸", load: 35, unit: "kg", schemeText: "1×15", setsCount: 1, totalReps: 15, volume: 525, note: "單腳腿伸" }
+        { id: "2026-12-12_離心日_愛力士_左腳腿推_20_12+10+10_eonh8", date: "2026-12-12", trainingType: "離心日", venue: "愛力士", exercise: "左腳腿推", load: 20, unit: "kg", schemeText: "12+10+10", setsCount: 3, totalReps: 32, volume: 640, note: "單腿推；忘記漸進" },
+        { id: "2026-12-12_離心日_愛力士_雙腳腿推_30_12×2_omcv8", date: "2026-12-12", trainingType: "離心日", venue: "愛力士", exercise: "雙腳腿推", load: 30, unit: "kg", schemeText: "12×2", setsCount: 2, totalReps: 24, volume: 720, note: "雙腿推" },
+        { id: "2026-12-12_離心日_愛力士_左腳腿伸_40_12+10+8_r64k5", date: "2026-12-12", trainingType: "離心日", venue: "愛力士", exercise: "左腳腿伸", load: 40, unit: "kg", schemeText: "12+10+8", setsCount: 3, totalReps: 30, volume: 1200, note: "單腿伸" },
+        { id: "2026-12-12_離心日_愛力士_雙腳腿伸_65_9×2_dbzp8", date: "2026-12-12", trainingType: "離心日", venue: "愛力士", exercise: "雙腳腿伸", load: 65, unit: "kg", schemeText: "9×2", setsCount: 2, totalReps: 18, volume: 1170, note: "雙腿伸" },
+        { id: "2026-12-12_離心日_愛力士_平胸_30_15×3_muu9n", date: "2026-12-12", trainingType: "離心日", venue: "愛力士", exercise: "平胸", load: 30, unit: "kg", schemeText: "15×3", setsCount: 3, totalReps: 45, volume: 1350, note: "Vertical Chest" },
+        { id: "2026-12-12_離心日_愛力士_上胸_30_12×2+10_augds", date: "2026-12-12", trainingType: "離心日", venue: "愛力士", exercise: "上胸", load: 30, unit: "kg", schemeText: "12×2+10", setsCount: 3, totalReps: 34, volume: 1020, note: "" },
+        { id: "2026-12-09_離心日_Tidal_左腳腿伸_35_12+8+6_u4kp0", date: "2026-12-09", trainingType: "離心日", venue: "Tidal", exercise: "左腳腿伸", load: 35, unit: "kg", schemeText: "12+8+6", setsCount: 3, totalReps: 26, volume: 910, note: "單腳腿伸" },
+        { id: "2026-12-09_離心日_Tidal_雙腳腿伸_55_8+6_tt2rz", date: "2026-12-09", trainingType: "離心日", venue: "Tidal", exercise: "雙腳腿伸", load: 55, unit: "kg", schemeText: "8+6", setsCount: 2, totalReps: 14, volume: 770, note: "" },
+        { id: "2026-12-09_離心日_Tidal_左腳腿推_40_10+8+6_8ynxq", date: "2026-12-09", trainingType: "離心日", venue: "Tidal", exercise: "左腳腿推", load: 40, unit: "kg", schemeText: "10+8+6", setsCount: 3, totalReps: 24, volume: 960, note: "單腳腿推" },
+        { id: "2026-12-09_離心日_Tidal_雙腳腿推_50_15_rk7c4", date: "2026-12-09", trainingType: "離心日", venue: "Tidal", exercise: "雙腳腿推", load: 50, unit: "kg", schemeText: "15", setsCount: 1, totalReps: 15, volume: 750, note: "" },
+        { id: "2026-12-09_離心日_Tidal_雙腳腿推_60_15_17gby", date: "2026-12-09", trainingType: "離心日", venue: "Tidal", exercise: "雙腳腿推", load: 60, unit: "kg", schemeText: "15", setsCount: 1, totalReps: 15, volume: 900, note: "" },
+        { id: "2026-12-05_爆發日_愛力士_雙腳腿推_30_2×15_c26qg", date: "2026-12-05", trainingType: "爆發日", venue: "愛力士", exercise: "雙腳腿推", load: 30, unit: "kg", schemeText: "2×15", setsCount: 2, totalReps: 30, volume: 900, note: "腿推（雙腳）" },
+        { id: "2026-12-05_爆發日_愛力士_左腳腿推_20_3×8_hi8hn", date: "2026-12-05", trainingType: "爆發日", venue: "愛力士", exercise: "左腳腿推", load: 20, unit: "kg", schemeText: "3×8", setsCount: 3, totalReps: 24, volume: 480, note: "腿推（單腳）" },
+        { id: "2026-12-05_爆發日_愛力士_擴胸_20_12×2+10_3pmii", date: "2026-12-05", trainingType: "爆發日", venue: "愛力士", exercise: "擴胸", load: 20, unit: "kg", schemeText: "12×2+10", setsCount: 3, totalReps: 34, volume: 680, note: "" },
+        { id: "2026-12-05_爆發日_愛力士_雙腳腿伸_65_2×12_ke0fh", date: "2026-12-05", trainingType: "爆發日", venue: "愛力士", exercise: "雙腳腿伸", load: 65, unit: "kg", schemeText: "2×12", setsCount: 2, totalReps: 24, volume: 1560, note: "" },
+        { id: "2026-12-05_爆發日_愛力士_左腳腿伸_40_15+15+13_tyjcw", date: "2026-12-05", trainingType: "爆發日", venue: "愛力士", exercise: "左腳腿伸", load: 40, unit: "kg", schemeText: "15+15+13", setsCount: 3, totalReps: 43, volume: 1720, note: "單腳腿伸" },
+        { id: "2026-12-05_爆發日_愛力士_平胸_30_15×3_1yc7x", date: "2026-12-05", trainingType: "爆發日", venue: "愛力士", exercise: "平胸", load: 30, unit: "kg", schemeText: "15×3", setsCount: 3, totalReps: 45, volume: 1350, note: "Vertical chest" },
+        { id: "2026-11-29_耐力日_愛力士_上胸_30_3×10_k8132", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", exercise: "上胸", load: 30, unit: "kg", schemeText: "3×10", setsCount: 3, totalReps: 30, volume: 900, note: "" },
+        { id: "2026-11-29_耐力日_愛力士_平胸_30_12×3_2sdnl", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", exercise: "平胸", load: 30, unit: "kg", schemeText: "12×3", setsCount: 3, totalReps: 36, volume: 1080, note: "Vertical chest" },
+        { id: "2026-11-29_耐力日_愛力士_擴胸_20_12×2+8_dzoc1", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", exercise: "擴胸", load: 20, unit: "kg", schemeText: "12×2+8", setsCount: 3, totalReps: 32, volume: 640, note: "" },
+        { id: "2026-11-29_耐力日_愛力士_原地彈跳_60_10_hvoou", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", exercise: "原地彈跳", load: 60, unit: "cm", schemeText: "10", setsCount: 1, totalReps: 10, volume: 0, note: "60cm ×10" },
+        { id: "2026-11-29_耐力日_愛力士_原地落下_60_10_3lmgq", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", exercise: "原地落下", load: 60, unit: "cm", schemeText: "10", setsCount: 1, totalReps: 10, volume: 0, note: "60cm ×10" },
+        { id: "2026-11-29_耐力日_愛力士_站姿左屈腿_20_12+8+8_k158m", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", exercise: "站姿左屈腿", load: 20, unit: "kg", schemeText: "12+8+8", setsCount: 3, totalReps: 28, volume: 560, note: "站姿左/右腳屈腿（1×12、8×2）" },
+        { id: "2026-11-29_耐力日_愛力士_站姿右屈腿_20_12+8+8_75p81", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", exercise: "站姿右屈腿", load: 20, unit: "kg", schemeText: "12+8+8", setsCount: 3, totalReps: 28, volume: 560, note: "站姿左/右腳屈腿（1×12、8×2）" },
+        { id: "2026-11-29_耐力日_愛力士_雙腳腿伸_55_20×2_50sht", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", exercise: "雙腳腿伸", load: 55, unit: "kg", schemeText: "20×2", setsCount: 2, totalReps: 40, volume: 2200, note: "" },
+        { id: "2026-11-29_耐力日_愛力士_左腳腿伸_35_25+20+15_d8ufs", date: "2026-11-29", trainingType: "耐力日", venue: "愛力士", exercise: "左腳腿伸", load: 35, unit: "kg", schemeText: "25+20+15", setsCount: 3, totalReps: 60, volume: 2100, note: "單腳腿伸" },
+        { id: "2026-11-12_耐力日_Tidal_雙腳腿推_45_3×20_zaj3z", date: "2026-11-12", trainingType: "耐力日", venue: "Tidal", exercise: "雙腳腿推", load: 45, unit: "kg", schemeText: "3×20", setsCount: 3, totalReps: 60, volume: 2700, note: "" },
+        { id: "2026-11-12_耐力日_Tidal_左腳腿推_30_20×3_ro5qj", date: "2026-11-12", trainingType: "耐力日", venue: "Tidal", exercise: "左腳腿推", load: 30, unit: "kg", schemeText: "20×3", setsCount: 3, totalReps: 60, volume: 1800, note: "單腳腿推（已修正）" },
+        { id: "2026-11-12_耐力日_Tidal_左腳腿伸_30_20×3_viwee", date: "2026-11-12", trainingType: "耐力日", venue: "Tidal", exercise: "左腳腿伸", load: 30, unit: "kg", schemeText: "20×3", setsCount: 3, totalReps: 60, volume: 1800, note: "單腿腿伸 (30kg)" },
+        { id: "2026-11-12_耐力日_Tidal_雙腳腿伸_55_2×20_0r75o", date: "2026-11-12", trainingType: "耐力日", venue: "Tidal", exercise: "雙腳腿伸", load: 55, unit: "kg", schemeText: "2×20", setsCount: 2, totalReps: 40, volume: 2200, note: "" },
+        { id: "2026-11-12_耐力日_Tidal_左腳腿伸_35_25+20+15_nygjr", date: "2026-11-12", trainingType: "耐力日", venue: "Tidal", exercise: "左腳腿伸", load: 35, unit: "kg", schemeText: "25+20+15", setsCount: 3, totalReps: 60, volume: 2100, note: "單腿腿伸；可能需要降重量" },
+        { id: "2026-11-07_爆發日_愛力士_站姿左屈腿_20_12+12+8_2onmf", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", exercise: "站姿左屈腿", load: 20, unit: "kg", schemeText: "12+12+8", setsCount: 3, totalReps: 32, volume: 640, note: "2×12, 8×1" },
+        { id: "2026-11-07_爆發日_愛力士_站姿右屈腿_20_12+12+8_pe476", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", exercise: "站姿右屈腿", load: 20, unit: "kg", schemeText: "12+12+8", setsCount: 3, totalReps: 32, volume: 640, note: "新增一組站姿右屈腿" },
+        { id: "2026-11-07_爆發日_愛力士_腹部（槓片）_20_8+8+6_bwfd0", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", exercise: "腹部（槓片）", load: 20, unit: "kg", schemeText: "8+8+6", setsCount: 3, totalReps: 22, volume: 440, note: "" },
+        { id: "2026-11-07_爆發日_愛力士_腹部（槓片）_15_6+6_mbjeq", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", exercise: "腹部（槓片）", load: 15, unit: "kg", schemeText: "6+6", setsCount: 2, totalReps: 12, volume: 180, note: "" },
+        { id: "2026-11-07_爆發日_愛力士_上胸_30_12+12+10+8_fyr3d", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", exercise: "上胸", load: 30, unit: "kg", schemeText: "12+12+10+8", setsCount: 4, totalReps: 42, volume: 1260, note: "12×2, 10+8" },
+        { id: "2026-11-07_爆發日_愛力士_拉背_30_12+10+8+8_xf4ko", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", exercise: "拉背", load: 30, unit: "kg", schemeText: "12+10+8+8", setsCount: 4, totalReps: 38, volume: 1140, note: "12+10+8×2" },
+        { id: "2026-11-07_爆發日_愛力士_平胸_30_4×12_8obws", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", exercise: "平胸", load: 30, unit: "kg", schemeText: "4×12", setsCount: 4, totalReps: 48, volume: 1440, note: "" },
+        { id: "2026-11-07_爆發日_愛力士_左腳腿伸_40_2×15_4wa4f", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", exercise: "左腳腿伸", load: 40, unit: "kg", schemeText: "2×15", setsCount: 2, totalReps: 30, volume: 1200, note: "單腳腿伸" },
+        { id: "2026-11-07_爆發日_愛力士_左腳腿伸_35_1×15_54evg", date: "2026-11-07", trainingType: "爆發日", venue: "愛力士", exercise: "左腳腿伸", load: 35, unit: "kg", schemeText: "1×15", setsCount: 1, totalReps: 15, volume: 525, note: "單腳腿伸" }
       ]
     };
 
@@ -618,6 +677,13 @@
     };
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+    // 將 YYYY-MM-DD 轉為 YYYY/M/D（斜線、不補零）；若非標準格式則原樣回傳
+    function fmtDate(d) {
+      const m = String(d || "").trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      if (!m) return String(d || "");
+      return `${m[1]}/${Number(m[2])}/${Number(m[3])}`;
+    }
 
     function parseScheme(text) {
       const clean = String(text || "").replace(/\s+/g, "");
@@ -675,18 +741,31 @@
     }
 
     function renderSummary(sessions) {
+      const typeCls = (type) => type === "爆發日" ? "exp" : type === "耐力日" ? "end" : "ecc";
+      const venueCls = (venue) => venue === "愛力士" ? "venue-air" : "venue-tidal";
+
       const latestByType = (type) => {
         const rows = state.records.filter((r) => r.trainingType === type).sort((a, b) => b.date.localeCompare(a.date));
-        return rows[0] ? `最近：${rows[0].date.slice(5)} (${rows[0].venue})` : "尚無紀錄";
+        if (!rows[0]) return `<span>尚無紀錄</span>`;
+        const v = rows[0].venue;
+        return `<span>最近：${esc(fmtDate(rows[0].date))}</span><span class="sum-chip ${venueCls(v)}">${esc(v)}</span>`;
       };
       const countSessions = (type) => new Set(state.records.filter((r) => r.trainingType === type).map((r) => `${r.date}|${r.venue}`)).size;
       const latestAll = [...state.records].sort((a, b) => b.date.localeCompare(a.date))[0];
 
       const items = [
-        { key: "離心日", cls: "ecc", label: "離心日", num: `${countSessions("離心日")} 場`, sub: latestByType("離心日") },
-        { key: "爆發日", cls: "exp", label: "爆發日", num: `${countSessions("爆發日")} 場`, sub: latestByType("爆發日") },
-        { key: "耐力日", cls: "end", label: "耐力日", num: `${countSessions("耐力日")} 場`, sub: latestByType("耐力日") },
-        { key: "", cls: "all", label: "全部場次", num: `${sessions.size} 場`, sub: latestAll ? `最新：${latestAll.date.slice(5)} ${latestAll.trainingType}` : "尚無紀錄" }
+        { key: "離心日", cls: "ecc", label: "離心日", num: `${countSessions("離心日")} 場`, subHtml: latestByType("離心日") },
+        { key: "爆發日", cls: "exp", label: "爆發日", num: `${countSessions("爆發日")} 場`, subHtml: latestByType("爆發日") },
+        { key: "耐力日", cls: "end", label: "耐力日", num: `${countSessions("耐力日")} 場`, subHtml: latestByType("耐力日") },
+        {
+          key: "",
+          cls: "all",
+          label: "全部場次",
+          num: `${sessions.size} 場`,
+          subHtml: latestAll
+            ? `<span>最新：${esc(fmtDate(latestAll.date))}</span><span class="sum-chip ${typeCls(latestAll.trainingType)}">${esc(latestAll.trainingType)}</span><span class="sum-chip ${venueCls(latestAll.venue)}">${esc(latestAll.venue)}</span>`
+            : `<span>尚無紀錄</span>`
+        }
       ];
 
       const grid = document.getElementById("summaryGrid");
@@ -694,7 +773,7 @@
         <div class="sum-card ${it.cls} ${state.filters.type === it.key && it.key ? "active" : ""}" data-type="${it.key}">
           <div class="sum-label">${it.label}</div>
           <div class="sum-num">${it.num}</div>
-          <div class="sum-sub">${esc(it.sub)}</div>
+          <div class="sum-sub">${it.subHtml}</div>
         </div>
       `).join("");
 
@@ -702,29 +781,45 @@
         el.addEventListener("click", () => {
           state.filters.type = el.dataset.type;
           document.getElementById("fltType").value = state.filters.type;
+          renderSummary(new Set(state.records.map((r) => `${r.date}|${r.trainingType}|${r.venue}`)));
           renderSessions();
         });
       });
     }
 
     function renderVenueGrids() {
+      const orderIndex = new Map(EXERCISES.map((e, i) => [e.name, i]));
       const renderBox = (venue, gridId, countId) => {
         const rows = state.records.filter((r) => r.venue === venue);
         document.getElementById(countId).textContent = `${rows.length} 筆`;
         const box = document.getElementById(gridId);
-        box.innerHTML = EXERCISES.map((ex) => {
+
+        const extraNames = [...new Set(rows.map((r) => r.exercise))]
+          .filter((name) => name && !orderIndex.has(name))
+          .sort((a, b) => a.localeCompare(b, "zh-Hant"));
+
+        const list = [
+          ...EXERCISES,
+          ...extraNames.map((name) => ({ name, unit: "kg", group: "upper" }))
+        ].sort((a, b) => {
+          const ia = orderIndex.has(a.name) ? orderIndex.get(a.name) : Number.MAX_SAFE_INTEGER;
+          const ib = orderIndex.has(b.name) ? orderIndex.get(b.name) : Number.MAX_SAFE_INTEGER;
+          return ia - ib;
+        });
+
+        box.innerHTML = list.map((ex) => {
           const hits = rows.filter((r) => r.exercise === ex.name);
           if (!hits.length) {
-            return `<button type="button" class="ex-card empty" data-venue="${venue}" data-ex="${ex.name}">
+            return `<button type="button" class="ex-card empty" data-venue="${esc(venue)}" data-ex="${esc(ex.name)}">
               <div class="ex-top"><span class="ex-name">${esc(ex.name)}</span></div>
               <span class="ex-date">尚無紀錄</span>
             </button>`;
           }
           const best = [...hits].sort((a, b) => (Number(b.load) || 0) - (Number(a.load) || 0) || b.date.localeCompare(a.date))[0];
           const selected = state.filters.venue === venue && state.filters.ex === ex.name;
-          return `<button type="button" class="ex-card ${selected ? "selected" : ""}" data-venue="${venue}" data-ex="${ex.name}">
-            <div class="ex-top"><span class="ex-name">${esc(ex.name)}</span><span class="ex-val">${best.load} ${best.unit || ex.unit}</span></div>
-            <span class="ex-date">${best.date.slice(5)}</span>
+          return `<button type="button" class="ex-card ${selected ? "selected" : ""}" data-venue="${esc(venue)}" data-ex="${esc(ex.name)}">
+            <div class="ex-top"><span class="ex-name">${esc(ex.name)}</span><span class="ex-val">${best.load} ${esc(best.unit || ex.unit)}</span></div>
+            <span class="ex-date">${esc(fmtDate(best.date))}</span>
           </button>`;
         }).join("");
 
@@ -748,15 +843,34 @@
     function renderFilters() {
       const dates = [...new Set(state.records.map((r) => r.date))].sort((a, b) => b.localeCompare(a));
       const dSel = document.getElementById("fltDate");
-      dSel.innerHTML = `<option value="">全部日期</option>` + dates.map((d) => `<option value="${d}">${d}</option>`).join("");
+      dSel.innerHTML = `<option value="">全部日期</option>` + dates.map((d) => `<option value="${d}">${esc(fmtDate(d))}</option>`).join("");
       dSel.value = state.filters.date;
 
+      const tSel = document.getElementById("fltType");
+      tSel.value = state.filters.type;
+      tSel.classList.remove("flt-type-ecc", "flt-type-exp", "flt-type-end");
+      if (state.filters.type === "離心日") tSel.classList.add("flt-type-ecc");
+      else if (state.filters.type === "爆發日") tSel.classList.add("flt-type-exp");
+      else if (state.filters.type === "耐力日") tSel.classList.add("flt-type-end");
+
+      const vSel = document.getElementById("fltVenue");
+      vSel.value = state.filters.venue;
+      vSel.classList.remove("flt-venue-air", "flt-venue-tidal");
+      if (state.filters.venue === "愛力士") vSel.classList.add("flt-venue-air");
+      else if (state.filters.venue === "Tidal") vSel.classList.add("flt-venue-tidal");
+
       const eSel = document.getElementById("fltEx");
-      eSel.innerHTML = `<option value="">全部項目</option>` + EXERCISES.map((e) => `<option value="${e.name}">${e.name}</option>`).join("");
+      const knownNames = new Set(EXERCISES.map((e) => e.name));
+      const extraEx = [...new Set(state.records.map((r) => r.exercise))]
+        .filter((name) => name && !knownNames.has(name))
+        .sort((a, b) => a.localeCompare(b, "zh-Hant"));
+      const allExNames = [...EXERCISES.map((e) => e.name), ...extraEx];
+      eSel.innerHTML = `<option value="">全部項目</option>` + allExNames.map((name) => `<option value="${esc(name)}">${esc(name)}</option>`).join("");
       eSel.value = state.filters.ex;
     }
 
     function renderSessions() {
+      const orderIndex = new Map(EXERCISES.map((e, i) => [e.name, i]));
       const { date, type, venue, ex, search } = state.filters;
       const q = search.trim().toLowerCase();
       const filtered = state.records.filter((r) => {
@@ -782,7 +896,6 @@
         return;
       }
 
-      // 首次渲染時：只留最新一場展開，其餘場次預設收合
       if (!state.collapsedInitialized) {
         sorted.forEach((g, idx) => {
           if (idx > 0) state.collapsed[g.key] = true;
@@ -791,47 +904,73 @@
       }
 
       container.innerHTML = sorted.map((g) => {
-        let lowerVol = 0, upperVol = 0;
+        let lowerReps = 0, upperReps = 0;
         const byEx = new Map();
         for (const r of g.items) {
           const meta = getExMeta(r.exercise);
-          const vol = Number(r.volume) || (meta.unit === "kg" ? (Number(r.load) || 0) * (Number(r.totalReps) || 0) : 0);
-          if (meta.group === "upper") upperVol += vol; else lowerVol += vol;
+          const reps = Number(r.totalReps) || parseScheme(r.schemeText).totalReps || 0;
+          if (meta.group === "upper") upperReps += reps; else lowerReps += reps;
           if (!byEx.has(r.exercise)) byEx.set(r.exercise, []);
           byEx.get(r.exercise).push(r);
         }
 
+        const sortedExEntries = [...byEx.entries()].sort(([nameA], [nameB]) => {
+          const ia = orderIndex.has(nameA) ? orderIndex.get(nameA) : Number.MAX_SAFE_INTEGER;
+          const ib = orderIndex.has(nameB) ? orderIndex.get(nameB) : Number.MAX_SAFE_INTEGER;
+          if (ia !== ib) return ia - ib;
+          return nameA.localeCompare(nameB, "zh-Hant");
+        });
+
         const isCollapsed = Boolean(state.collapsed[g.key]);
         const tCls = g.type === "爆發日" ? "exp" : g.type === "耐力日" ? "end" : "";
+        const vCls = g.venue === "愛力士" ? "venue-air" : "venue-tidal";
 
-        const bodyHtml = isCollapsed ? "" : [...byEx.entries()].map(([exName, rows]) => {
+        const bodyHtml = isCollapsed ? "" : sortedExEntries.map(([exName, rows]) => {
           const sets = rows.reduce((s, r) => s + (Number(r.setsCount) || 0), 0);
           const reps = rows.reduce((s, r) => s + (Number(r.totalReps) || 0), 0);
+          // 依重量（load）由輕到重排序
+          const sortedRows = [...rows].sort((a, b) => (Number(a.load) || 0) - (Number(b.load) || 0));
+          // 將同項目所有紀錄合併在同一列顯示，例如：35 kg 1×15 + 40 kg 2×15
+          const inlineSets = sortedRows.map((r) => `
+            <span style="display:inline-flex;align-items:center;gap:4px;">
+              <span class="load-chip">${r.load} ${esc(r.unit || "kg")}</span>
+              <span class="scheme-chip">${esc(r.schemeText || "-")}</span>
+            </span>
+          `).join(`<span style="color:#64748b;font-weight:800;margin:0 2px;">+</span>`);
+
+          // 彙整不重複的備註
+          const uniqueNotes = [...new Set(sortedRows.map((r) => (r.note || "").trim()).filter(Boolean))];
+          const noteHtml = uniqueNotes.length ? `<span class="hint" style="margin-left:6px;">${esc(uniqueNotes.join("、"))}</span>` : "";
+
+          // 右側保留各筆刪除按鈕（多筆時顯示重量方便區分）
+          const delBtns = sortedRows.length === 1
+            ? `<button type="button" class="danger del-btn" data-id="${sortedRows[0].id}" style="padding:3px 8px;font-size:0.78rem;">刪除</button>`
+            : sortedRows.map((r) => `<button type="button" class="danger del-btn" data-id="${r.id}" style="padding:2px 6px;font-size:0.72rem;" title="刪除 ${r.load}${esc(r.unit || "kg")} ${esc(r.schemeText || "")}">刪 ${r.load}</button>`).join("");
+
           return `<div class="ex-block">
             <div class="ex-block-head"><span>${esc(exName)}</span><span class="hint">${sets} 組 / ${reps} 下</span></div>
-            ${rows.map((r) => `
-              <div class="set-row">
-                <div class="set-left">
-                  <span class="load-chip">${r.load} ${esc(r.unit || "kg")}</span>
-                  <span class="scheme-chip">${esc(r.schemeText || "-")}</span>
-                  <span class="hint">${esc(r.note)}</span>
-                </div>
-                <button type="button" class="danger del-btn" data-id="${r.id}" style="padding:3px 8px;font-size:0.78rem;">刪除</button>
+            <div class="set-row">
+              <div class="set-left">
+                ${inlineSets}
+                ${noteHtml}
               </div>
-            `).join("")}
+              <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+                ${delBtns}
+              </div>
+            </div>
           </div>`;
         }).join("");
 
         return `<div class="session-card">
           <div class="session-head">
             <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-              <strong>${g.date}</strong>
+              <strong>${esc(fmtDate(g.date))}</strong>
               <span class="tag ${tCls}">${esc(g.type)}</span>
-              <span class="tag venue">${esc(g.venue)}</span>
+              <span class="tag ${vCls}">${esc(g.venue)}</span>
             </div>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span class="vol-pill">下肢 ${lowerVol.toLocaleString()} kg</span>
-              <span class="vol-pill" style="background:#eff6ff;color:#1d4ed8;">上肢 ${upperVol.toLocaleString()} kg</span>
+              <span class="vol-pill">下肢 ${lowerReps.toLocaleString()} 下</span>
+              <span class="vol-pill" style="background:#eff6ff;color:#1d4ed8;">上肢 ${upperReps.toLocaleString()} 下</span>
               <button type="button" class="toggle-btn" data-key="${g.key}" style="padding:4px 9px;font-size:0.78rem;">${isCollapsed ? "展開" : "收合"}</button>
             </div>
           </div>
@@ -895,22 +1034,47 @@
       exSel.innerHTML = EXERCISES.map((e) => `<option value="${e.name}">${e.name} (${e.unit})</option>`).join("");
       const syncUnit = () => {
         const meta = getExMeta(exSel.value);
-        document.getElementById("loadLabel").textContent = `重量 (${meta.unit})`;
+        document.getElementById("loadLabel").textContent = meta.unit === "cm" ? `高度 (${meta.unit})` : `重量 (${meta.unit})`;
       };
       exSel.addEventListener("change", syncUnit);
       syncUnit();
 
+      const bindColorPills = (groupId, selectId) => {
+        const group = document.getElementById(groupId);
+        const sel = document.getElementById(selectId);
+        group.querySelectorAll(".pill-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            group.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            sel.value = btn.dataset.val;
+          });
+        });
+      };
+      bindColorPills("typePills", "fType");
+      bindColorPills("venuePills", "fVenue");
+
       document.getElementById("fDate").value = new Date().toISOString().slice(0, 10);
       renderAll();
 
+      const titleBackdrop = document.getElementById("titleBackdrop");
+      const titleInput = document.getElementById("titleInput");
       document.getElementById("appTitle").addEventListener("click", () => {
-        const next = prompt("修改標題：", state.title);
-        if (next && next.trim()) {
-          state.title = next.trim();
+        titleInput.value = state.title;
+        titleBackdrop.classList.add("open");
+        titleInput.focus();
+      });
+      const closeTitle = () => titleBackdrop.classList.remove("open");
+      document.getElementById("closeTitleBtn").addEventListener("click", closeTitle);
+      document.getElementById("cancelTitleBtn").addEventListener("click", closeTitle);
+      document.getElementById("saveTitleBtn").addEventListener("click", () => {
+        const next = titleInput.value.trim();
+        if (next) {
+          state.title = next;
           saveState();
           renderAll();
           toast("已更新標題");
         }
+        closeTitle();
       });
 
       document.getElementById("zoomInBtn").addEventListener("click", () => {
@@ -991,8 +1155,18 @@
       });
 
       document.getElementById("fltDate").addEventListener("change", (e) => { state.filters.date = e.target.value; renderSessions(); });
-      document.getElementById("fltType").addEventListener("change", (e) => { state.filters.type = e.target.value; renderSummary(new Set(state.records.map((r) => `${r.date}|${r.trainingType}|${r.venue}`))); renderSessions(); });
-      document.getElementById("fltVenue").addEventListener("change", (e) => { state.filters.venue = e.target.value; renderVenueGrids(); renderSessions(); });
+      document.getElementById("fltType").addEventListener("change", (e) => {
+        state.filters.type = e.target.value;
+        renderSummary(new Set(state.records.map((r) => `${r.date}|${r.trainingType}|${r.venue}`)));
+        renderFilters();
+        renderSessions();
+      });
+      document.getElementById("fltVenue").addEventListener("change", (e) => {
+        state.filters.venue = e.target.value;
+        renderVenueGrids();
+        renderFilters();
+        renderSessions();
+      });
       document.getElementById("fltEx").addEventListener("change", (e) => { state.filters.ex = e.target.value; renderVenueGrids(); renderSessions(); });
       document.getElementById("fltSearch").addEventListener("input", (e) => { state.filters.search = e.target.value; renderSessions(); });
       document.getElementById("clearFilterBtn").addEventListener("click", () => {
