@@ -608,9 +608,12 @@
         <label for="editNoteInput">備註（選填）</label>
         <input type="text" id="editNoteInput" placeholder="可留空" />
       </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;">
-        <button type="button" id="cancelEditBtn">取消</button>
-        <button type="button" class="primary" id="saveEditBtn">儲存修改</button>
+      <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;">
+        <button type="button" class="danger" id="deleteEditBtn">刪除此筆</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="cancelEditBtn">取消</button>
+          <button type="button" class="primary" id="saveEditBtn">儲存修改</button>
+        </div>
       </div>
     </div>
   </div>
@@ -980,10 +983,10 @@
           const uniqueNotes = [...new Set(sortedRows.map((r) => (r.note || "").trim()).filter(Boolean))];
           const noteHtml = uniqueNotes.length ? `<span class="hint" style="margin-left:6px;">${esc(uniqueNotes.join("、"))}</span>` : "";
 
-          // 右側保留各筆編輯與刪除按鈕（多筆時顯示重量方便區分，字體縮小）
+          // 右側只保留編輯按鈕（刪除已整合進編輯彈窗內，防誤刪且畫面更清爽）
           const actionBtns = sortedRows.length === 1
-            ? `<button type="button" class="action-btn edit-btn" data-id="${sortedRows[0].id}">編輯</button><button type="button" class="danger action-btn del-btn" data-id="${sortedRows[0].id}">刪除</button>`
-            : sortedRows.map((r) => `<button type="button" class="action-btn edit-btn" data-id="${r.id}" title="編輯 ${r.load}${esc(r.unit || "kg")} ${esc(r.schemeText || "")}">編 ${r.load}</button><button type="button" class="danger action-btn del-btn" data-id="${r.id}" title="刪除 ${r.load}${esc(r.unit || "kg")} ${esc(r.schemeText || "")}">刪 ${r.load}</button>`).join("");
+            ? `<button type="button" class="action-btn edit-btn" data-id="${sortedRows[0].id}">編輯</button>`
+            : sortedRows.map((r) => `<button type="button" class="action-btn edit-btn" data-id="${r.id}" title="編輯 ${r.load}${esc(r.unit || "kg")} ${esc(r.schemeText || "")}">編 ${r.load}</button>`).join("");
 
           return `<div class="ex-block">
             <div class="ex-block-head"><span>${esc(exName)}</span><span class="hint">${sets} 組 / ${reps} 下</span></div>
@@ -1020,15 +1023,6 @@
         b.addEventListener("click", () => {
           state.collapsed[b.dataset.key] = !state.collapsed[b.dataset.key];
           renderSessions();
-        });
-      });
-
-      container.querySelectorAll(".del-btn").forEach((b) => {
-        b.addEventListener("click", () => {
-          state.records = state.records.filter((r) => r.id !== b.dataset.id);
-          saveState();
-          renderAll();
-          toast("已刪除紀錄");
         });
       });
 
@@ -1140,6 +1134,14 @@
       };
       document.getElementById("closeEditBtn").addEventListener("click", closeEdit);
       document.getElementById("cancelEditBtn").addEventListener("click", closeEdit);
+      document.getElementById("deleteEditBtn").addEventListener("click", () => {
+        if (!editingId) return closeEdit();
+        state.records = state.records.filter((r) => r.id !== editingId);
+        saveState();
+        renderAll();
+        closeEdit();
+        toast("已刪除紀錄");
+      });
       document.getElementById("saveEditBtn").addEventListener("click", () => {
         if (!editingId) return closeEdit();
         const rec = state.records.find((r) => r.id === editingId);
