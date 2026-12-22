@@ -199,6 +199,11 @@
     .sum-chip.end { background: #d1fae5; color: #047857; }
     .sum-chip.venue-air { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
     .sum-chip.venue-tidal { background: #cffafe; color: #0e7490; border: 1px solid #67e8f9; }
+    .section-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 10px;
     }
@@ -395,11 +400,62 @@
     .modal {
       width: 100%;
       max-width: 460px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
       background: #fff;
       border-radius: 14px;
       padding: 18px;
       display: grid;
-      gap: 10px;
+      gap: 12px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-target-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+    .modal-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 2px;
+    }
+    @media (max-width: 420px) {
+      .modal-actions { grid-template-columns: 1fr; }
+    }
+    .inline-confirm {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      display: grid;
+      gap: 8px;
+    }
+    .inline-confirm.push {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+    }
+    .inline-confirm.pull {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+    }
+    .inline-confirm-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
     }
     .toast {
       position: fixed;
@@ -551,22 +607,35 @@
   <!-- 雲端設定 Modal -->
   <div id="cloudBackdrop" class="backdrop">
     <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div class="modal-head">
         <strong>雲端設定與通關密碼</strong>
         <button type="button" id="closeCloudBtn">✕</button>
       </div>
-      <div class="field">
+      <div id="cloudTargetInfo" class="modal-target-box">
+        目前目標：尚未設定
+      </div>
+      <div class="field" style="margin-bottom:0;">
         <label for="cloudUrlInput">Apps Script Web App URL</label>
         <input type="url" id="cloudUrlInput" />
       </div>
-      <div class="field">
+      <div class="field" style="margin-bottom:0;">
         <label for="cloudKeyInput">通關密碼（需與 Apps Script 的 ACCESS_KEY 一致）</label>
-        <input type="password" id="cloudKeyInput" placeholder="輸入通關密碼" />
+        <input type="password" id="cloudKeyInput" placeholder="輸入通關密碼" autocomplete="current-password" />
+        <span id="cloudKeyHint" class="hint">尚未儲存密碼</span>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div class="modal-actions">
         <button type="button" class="primary" id="saveCloudBtn">儲存設定</button>
+        <button type="button" id="checkCloudBtn">🔍 查詢雲端</button>
         <button type="button" id="pushBtn">⬆ 上傳到雲端</button>
         <button type="button" id="pullBtn">⬇ 從雲端下載</button>
+      </div>
+      <div id="cloudQueryResult" class="modal-target-box" style="display:none;"></div>
+      <div id="cloudInlineConfirm" class="inline-confirm" style="display:none;">
+        <div id="cloudConfirmText"></div>
+        <div class="inline-confirm-btns">
+          <button type="button" id="cancelCloudConfirmBtn">取消</button>
+          <button type="button" class="primary" id="execCloudConfirmBtn">確認執行</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1045,6 +1114,163 @@
 
     let editingId = null;
 
+    function describeCloudTarget(rawUrl) {
+      const trimmed = String(rawUrl || "").trim();
+      if (!trimmed) return "尚未設定 Web App URL";
+      try {
+        const u = new URL(trimmed);
+        return u.hostname;
+      } catch {
+        return trimmed;
+      }
+    }
+
+    function refreshCloudTargetInfo() {
+      const inputEl = document.getElementById("cloudUrlInput");
+      const url = (inputEl ? inputEl.value : localStorage.getItem(KEYS.url) || DEFAULT_URL).trim();
+      const targetEl = document.getElementById("cloudTargetInfo");
+      if (targetEl) {
+        targetEl.innerHTML = `目前目標：<strong>${esc(describeCloudTarget(url))}</strong>`;
+      }
+      const savedKey = (localStorage.getItem(KEYS.key) || "").trim();
+      const keyHintEl = document.getElementById("cloudKeyHint");
+      if (keyHintEl) {
+        keyHintEl.textContent = savedKey ? "已記住密碼（下次開啟會自動帶入，不需重打）" : "尚未儲存密碼";
+      }
+    }
+
+    let pendingCloudAction = null;
+    let cloudPreviewReqId = 0;
+
+    function hideCloudConfirm() {
+      pendingCloudAction = null;
+      cloudPreviewReqId += 1;
+      const box = document.getElementById("cloudInlineConfirm");
+      if (box) box.style.display = "none";
+    }
+
+    async function queryCloudStatus() {
+      const url = (document.getElementById("cloudUrlInput").value || localStorage.getItem(KEYS.url) || DEFAULT_URL).trim();
+      const key = (document.getElementById("cloudKeyInput").value || localStorage.getItem(KEYS.key) || "").trim();
+      const resultEl = document.getElementById("cloudQueryResult");
+      if (!key) {
+        toast("請先輸入通關密碼");
+        return;
+      }
+      resultEl.style.display = "block";
+      resultEl.innerHTML = "雲端查詢中...";
+      try {
+        const sep = url.includes("?") ? "&" : "?";
+        const res = await fetch(`${url}${sep}action=load&key=${encodeURIComponent(key)}&t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        if (!data || data.ok === false || !Array.isArray(data.records)) {
+          const errMsg = data && data.error === "UNAUTHORIZED" ? "通關密碼錯誤" : "無法讀取雲端資料";
+          resultEl.innerHTML = `雲端查詢結果：<strong>${esc(errMsg)}</strong>`;
+          return;
+        }
+        const records = data.records;
+        const sessions = new Set(records.map((r) => `${r.date}|${r.trainingType}|${r.venue}`)).size;
+        const latestDate = [...records].map((r) => r.date).filter(Boolean).sort((a, b) => b.localeCompare(a))[0];
+        const titleText = data.appTitle ? `（${esc(data.appTitle)}）` : "";
+        resultEl.innerHTML = [
+          `<div>雲端狀態${titleText}：<strong>${sessions}</strong> 場次 / <strong>${records.length}</strong> 筆明細</div>`,
+          `<div>最新日期：<strong>${esc(latestDate ? fmtDate(latestDate) : "無")}</strong></div>`
+        ].join("");
+      } catch (e) {
+        resultEl.innerHTML = `雲端查詢失敗：<strong>${esc(e.message)}</strong>`;
+      }
+    }
+
+    async function fetchCloudPreview(url, key, reqId) {
+      const el = document.getElementById("cloudPreviewLine");
+      if (!el) return;
+      try {
+        const sep = url.includes("?") ? "&" : "?";
+        const res = await fetch(`${url}${sep}action=load&key=${encodeURIComponent(key)}&t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        if (reqId !== cloudPreviewReqId) return;
+        if (!data || data.ok === false || !Array.isArray(data.records)) {
+          el.innerHTML = `- 雲端：<strong>無法預覽</strong>`;
+          return;
+        }
+        const cloudSessions = new Set(data.records.map((r) => `${r.date}|${r.trainingType}|${r.venue}`)).size;
+        el.innerHTML = `- 雲端：<strong>${cloudSessions}</strong> 場次 / <strong>${data.records.length}</strong> 筆明細`;
+      } catch {
+        if (reqId !== cloudPreviewReqId) return;
+        el.innerHTML = `- 雲端：<strong>無法預覽</strong>`;
+      }
+    }
+
+    function openCloudConfirm(action) {
+      const url = (document.getElementById("cloudUrlInput").value || localStorage.getItem(KEYS.url) || DEFAULT_URL).trim();
+      const key = (document.getElementById("cloudKeyInput").value || localStorage.getItem(KEYS.key) || "").trim();
+      if (!key) {
+        toast("請先輸入通關密碼");
+        return;
+      }
+      const sessions = new Set(state.records.map((r) => `${r.date}|${r.trainingType}|${r.venue}`)).size;
+      const isPush = action === "push";
+      pendingCloudAction = action;
+      const reqId = ++cloudPreviewReqId;
+
+      const box = document.getElementById("cloudInlineConfirm");
+      box.className = `inline-confirm ${isPush ? "push" : "pull"}`;
+      box.style.display = "grid";
+
+      document.getElementById("cloudConfirmText").innerHTML = isPush
+        ? [
+            `<strong>確認上傳並覆蓋雲端？</strong>`,
+            `<div>- 目標：<strong>${esc(describeCloudTarget(url))}</strong></div>`,
+            `<div>- 目前本機：<strong>${sessions}</strong> 場次 / <strong>${state.records.length}</strong> 筆明細</div>`
+          ].join("")
+        : [
+            `<strong>確認從雲端下載並覆蓋本機？</strong>`,
+            `<div>- 目標：<strong>${esc(describeCloudTarget(url))}</strong></div>`,
+            `<div>- 目前本機：<strong>${sessions}</strong> 場次 / <strong>${state.records.length}</strong> 筆明細</div>`,
+            `<div id="cloudPreviewLine">- 雲端：查詢中...</div>`
+          ].join("");
+
+      const execBtn = document.getElementById("execCloudConfirmBtn");
+      execBtn.textContent = isPush ? "確認上傳" : "確認下載";
+      execBtn.className = isPush ? "primary" : "danger";
+
+      if (!isPush) {
+        fetchCloudPreview(url, key, reqId);
+      }
+    }
+
+    function openCloudConfirm(action) {
+      const url = (document.getElementById("cloudUrlInput").value || localStorage.getItem(KEYS.url) || DEFAULT_URL).trim();
+      const key = (document.getElementById("cloudKeyInput").value || localStorage.getItem(KEYS.key) || "").trim();
+      if (!key) {
+        toast("請先輸入通關密碼");
+        return;
+      }
+      const sessions = new Set(state.records.map((r) => `${r.date}|${r.trainingType}|${r.venue}`)).size;
+      const isPush = action === "push";
+      pendingCloudAction = action;
+
+      const box = document.getElementById("cloudInlineConfirm");
+      box.className = `inline-confirm ${isPush ? "push" : "pull"}`;
+      box.style.display = "grid";
+
+      document.getElementById("cloudConfirmText").innerHTML = isPush
+        ? [
+            `<strong>確認上傳並覆蓋雲端？</strong>`,
+            `<div>- 目標：<strong>${esc(describeCloudTarget(url))}</strong></div>`,
+            `<div>- 目前本機：<strong>${sessions}</strong> 場次 / <strong>${state.records.length}</strong> 筆明細</div>`
+          ].join("")
+        : [
+            `<strong>確認從雲端下載並覆蓋本機？</strong>`,
+            `<div>- 目標：<strong>${esc(describeCloudTarget(url))}</strong></div>`,
+            `<div>- 目前本機：<strong>${sessions}</strong> 場次 / <strong>${state.records.length}</strong> 筆明細</div>`
+          ].join("");
+
+      const execBtn = document.getElementById("execCloudConfirmBtn");
+      execBtn.textContent = isPush ? "確認上傳" : "確認下載";
+      execBtn.className = isPush ? "primary" : "danger";
+    }
+
     async function pushCloud() {
       const url = (localStorage.getItem(KEYS.url) || DEFAULT_URL).trim();
       const key = (localStorage.getItem(KEYS.key) || "").trim();
@@ -1072,16 +1298,33 @@
         if (data && data.ok === false) return toast(data.error === "UNAUTHORIZED" ? "通關密碼錯誤" : data.error);
         if (Array.isArray(data.records)) state.records = data.records;
         if (data.appTitle) state.title = data.appTitle;
+        state.collapsed = {};
+        state.collapsedInitialized = false;
         saveState();
         renderAll();
         toast(`已下載「${state.title}」`);
       } catch (e) { toast("下載失敗：" + e.message); }
     }
 
+    function bindPillGroup(groupId, selectId, onChange) {
+      const group = document.getElementById(groupId);
+      const select = document.getElementById(selectId);
+      if (!group || !select) return;
+      group.querySelectorAll(".pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.val;
+          select.value = val;
+          group.querySelectorAll(".pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          if (typeof onChange === "function") onChange(val);
+        });
+      });
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       loadState();
+
       const exSel = document.getElementById("fExercise");
-      exSel.innerHTML = EXERCISES.map((e) => `<option value="${e.name}">${e.name} (${e.unit})</option>`).join("");
+      exSel.innerHTML = EXERCISES.map((e) => `<option value="${esc(e.name)}">${esc(e.name)} (${e.unit})</option>`).join("");
       const syncUnit = () => {
         const meta = getExMeta(exSel.value);
         document.getElementById("loadLabel").textContent = meta.unit === "cm" ? `高度 (${meta.unit})` : `重量 (${meta.unit})`;
@@ -1089,81 +1332,77 @@
       exSel.addEventListener("change", syncUnit);
       syncUnit();
 
-      const bindColorPills = (groupId, selectId) => {
-        const group = document.getElementById(groupId);
-        const sel = document.getElementById(selectId);
-        group.querySelectorAll(".pill-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            group.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            sel.value = btn.dataset.val;
-          });
-        });
-      };
-      bindColorPills("typePills", "fType");
-      bindColorPills("venuePills", "fVenue");
+      bindPillGroup("typePills", "fType");
+      bindPillGroup("venuePills", "fVenue");
 
-      document.getElementById("fDate").value = new Date().toISOString().slice(0, 10);
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, "0");
+      const dd = String(today.getDate()).padStart(2, "0");
+      document.getElementById("fDate").value = `${yyyy}-${mm}-${dd}`;
+
       renderAll();
 
+      // 修改標題 Modal
       const titleBackdrop = document.getElementById("titleBackdrop");
-      const titleInput = document.getElementById("titleInput");
+      const closeTitleModal = () => titleBackdrop.classList.remove("open");
       document.getElementById("appTitle").addEventListener("click", () => {
-        titleInput.value = state.title;
+        document.getElementById("titleInput").value = state.title;
         titleBackdrop.classList.add("open");
-        titleInput.focus();
+        document.getElementById("titleInput").focus();
       });
-      const closeTitle = () => titleBackdrop.classList.remove("open");
-      document.getElementById("closeTitleBtn").addEventListener("click", closeTitle);
-      document.getElementById("cancelTitleBtn").addEventListener("click", closeTitle);
+      document.getElementById("closeTitleBtn").addEventListener("click", closeTitleModal);
+      document.getElementById("cancelTitleBtn").addEventListener("click", closeTitleModal);
+      titleBackdrop.addEventListener("click", (e) => { if (e.target === titleBackdrop) closeTitleModal(); });
       document.getElementById("saveTitleBtn").addEventListener("click", () => {
-        const next = titleInput.value.trim();
-        if (next) {
-          state.title = next;
-          saveState();
-          renderAll();
-          toast("已更新標題");
-        }
-        closeTitle();
+        const next = document.getElementById("titleInput").value.trim();
+        if (!next) return toast("標題不可為空");
+        state.title = next;
+        saveState();
+        renderAll();
+        closeTitleModal();
+        toast("已更新標題");
       });
 
+      // 編輯單筆紀錄 Modal
       const editBackdrop = document.getElementById("editBackdrop");
-      const closeEdit = () => {
+      const closeEditModal = () => {
         editingId = null;
         editBackdrop.classList.remove("open");
       };
-      document.getElementById("closeEditBtn").addEventListener("click", closeEdit);
-      document.getElementById("cancelEditBtn").addEventListener("click", closeEdit);
-      document.getElementById("deleteEditBtn").addEventListener("click", () => {
-        if (!editingId) return closeEdit();
-        state.records = state.records.filter((r) => r.id !== editingId);
-        saveState();
-        renderAll();
-        closeEdit();
-        toast("已刪除紀錄");
-      });
+      document.getElementById("closeEditBtn").addEventListener("click", closeEditModal);
+      document.getElementById("cancelEditBtn").addEventListener("click", closeEditModal);
+      editBackdrop.addEventListener("click", (e) => { if (e.target === editBackdrop) closeEditModal(); });
+
       document.getElementById("saveEditBtn").addEventListener("click", () => {
-        if (!editingId) return closeEdit();
-        const rec = state.records.find((r) => r.id === editingId);
-        if (!rec) return closeEdit();
-        const meta = getExMeta(rec.exercise);
-        const unit = rec.unit || meta.unit;
+        if (!editingId) return;
+        const idx = state.records.findIndex((r) => r.id === editingId);
+        if (idx === -1) return;
+        const rec = state.records[idx];
+        const unit = rec.unit || getExMeta(rec.exercise).unit;
         const load = Number(document.getElementById("editLoadInput").value) || 0;
         const schemeText = document.getElementById("editSchemeInput").value.trim() || "1";
         const note = document.getElementById("editNoteInput").value.trim();
         const { setsCount, totalReps } = parseScheme(schemeText);
-        rec.load = load;
-        rec.schemeText = schemeText;
-        rec.note = note;
-        rec.setsCount = setsCount;
-        rec.totalReps = totalReps;
-        rec.volume = unit === "kg" ? load * totalReps : 0;
+        const volume = unit === "kg" ? load * totalReps : 0;
+
+        state.records[idx] = { ...rec, load, schemeText, setsCount, totalReps, volume, note };
         saveState();
         renderAll();
-        closeEdit();
-        toast("已更新紀錄");
+        closeEditModal();
+        toast("已儲存修改");
       });
 
+      document.getElementById("deleteEditBtn").addEventListener("click", () => {
+        if (!editingId) return;
+        state.records = state.records.filter((r) => r.id !== editingId);
+        saveState();
+        renderAll();
+        closeEditModal();
+        toast("已刪除此筆紀錄");
+      });
+
+      // 縮放
       document.getElementById("zoomInBtn").addEventListener("click", () => {
         state.zoom = Math.min(1.3, +(state.zoom + 0.1).toFixed(2));
         localStorage.setItem(KEYS.zoom, String(state.zoom));
@@ -1175,6 +1414,7 @@
         renderAll();
       });
 
+      // 更多／檔案選單
       const menu = document.getElementById("moreMenu");
       document.getElementById("moreBtn").addEventListener("click", (e) => {
         e.stopPropagation();
@@ -1199,6 +1439,8 @@
           const parsed = JSON.parse(await f.text());
           if (Array.isArray(parsed.records)) state.records = parsed.records;
           if (parsed.appTitle) state.title = parsed.appTitle;
+          state.collapsed = {};
+          state.collapsedInitialized = false;
           saveState();
           renderAll();
           toast("已載入 JSON");
@@ -1216,6 +1458,7 @@
         toast("已重設為預設紀錄");
       });
 
+      // 新增紀錄
       document.getElementById("addForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const date = document.getElementById("fDate").value;
@@ -1241,19 +1484,15 @@
         toast("已加入紀錄");
       });
 
+      // 篩選
       document.getElementById("fltDate").addEventListener("change", (e) => { state.filters.date = e.target.value; renderSessions(); });
       document.getElementById("fltType").addEventListener("change", (e) => {
         state.filters.type = e.target.value;
+        renderFilters();
         renderSummary(new Set(state.records.map((r) => `${r.date}|${r.trainingType}|${r.venue}`)));
-        renderFilters();
         renderSessions();
       });
-      document.getElementById("fltVenue").addEventListener("change", (e) => {
-        state.filters.venue = e.target.value;
-        renderVenueGrids();
-        renderFilters();
-        renderSessions();
-      });
+      document.getElementById("fltVenue").addEventListener("change", (e) => { state.filters.venue = e.target.value; renderFilters(); renderVenueGrids(); renderSessions(); });
       document.getElementById("fltEx").addEventListener("change", (e) => { state.filters.ex = e.target.value; renderVenueGrids(); renderSessions(); });
       document.getElementById("fltSearch").addEventListener("input", (e) => { state.filters.search = e.target.value; renderSessions(); });
       document.getElementById("clearFilterBtn").addEventListener("click", () => {
@@ -1262,21 +1501,63 @@
         renderAll();
       });
 
-      const backdrop = document.getElementById("cloudBackdrop");
+      // 雲端設定 Modal
+      const cloudBackdrop = document.getElementById("cloudBackdrop");
+      const closeCloudModal = () => {
+        hideCloudConfirm();
+        cloudBackdrop.classList.remove("open");
+      };
       document.getElementById("openCloudBtn").addEventListener("click", () => {
-        document.getElementById("cloudUrlInput").value = localStorage.getItem(KEYS.url) || DEFAULT_URL;
-        document.getElementById("cloudKeyInput").value = localStorage.getItem(KEYS.key) || "";
-        backdrop.classList.add("open");
+        const savedUrl = localStorage.getItem(KEYS.url) || DEFAULT_URL;
+        const savedKey = localStorage.getItem(KEYS.key) || "";
+        document.getElementById("cloudUrlInput").value = savedUrl;
+        document.getElementById("cloudKeyInput").value = savedKey;
+        hideCloudConfirm();
+        refreshCloudTargetInfo();
+        cloudBackdrop.classList.add("open");
       });
-      document.getElementById("closeCloudBtn").addEventListener("click", () => backdrop.classList.remove("open"));
+      document.getElementById("closeCloudBtn").addEventListener("click", closeCloudModal);
+      cloudBackdrop.addEventListener("click", (e) => { if (e.target === cloudBackdrop) closeCloudModal(); });
+      document.getElementById("cloudUrlInput").addEventListener("input", () => {
+        hideCloudConfirm();
+        refreshCloudTargetInfo();
+      });
       document.getElementById("saveCloudBtn").addEventListener("click", () => {
-        localStorage.setItem(KEYS.url, document.getElementById("cloudUrlInput").value.trim());
-        localStorage.setItem(KEYS.key, document.getElementById("cloudKeyInput").value.trim());
+        const nextUrl = document.getElementById("cloudUrlInput").value.trim() || DEFAULT_URL;
+        const nextKey = document.getElementById("cloudKeyInput").value.trim();
+        localStorage.setItem(KEYS.url, nextUrl);
+        localStorage.setItem(KEYS.key, nextKey);
+        hideCloudConfirm();
+        refreshCloudTargetInfo();
+        renderAll();
+        toast(nextKey ? "已儲存雲端設定與密碼" : "已清除密碼並儲存設定");
+      });
+      document.getElementById("closeCloudBtn").addEventListener("click", closeCloudModal);
+      cloudBackdrop.addEventListener("click", (e) => { if (e.target === cloudBackdrop) closeCloudModal(); });
+      document.getElementById("cloudUrlInput").addEventListener("input", () => {
+        hideCloudConfirm();
+        refreshCloudTargetInfo();
+      });
+      document.getElementById("saveCloudBtn").addEventListener("click", () => {
+        const nextUrl = document.getElementById("cloudUrlInput").value.trim() || DEFAULT_URL;
+        const nextKey = document.getElementById("cloudKeyInput").value.trim();
+        localStorage.setItem(KEYS.url, nextUrl);
+        localStorage.setItem(KEYS.key, nextKey);
+        hideCloudConfirm();
+        refreshCloudTargetInfo();
         renderAll();
         toast("已儲存雲端設定");
       });
-      document.getElementById("pushBtn").addEventListener("click", pushCloud);
-      document.getElementById("pullBtn").addEventListener("click", pullCloud);
+      document.getElementById("pushBtn").addEventListener("click", () => openCloudConfirm("push"));
+      document.getElementById("pullBtn").addEventListener("click", () => openCloudConfirm("pull"));
+      document.getElementById("checkCloudBtn").addEventListener("click", queryCloudStatus);
+      document.getElementById("cancelCloudConfirmBtn").addEventListener("click", hideCloudConfirm);
+      document.getElementById("execCloudConfirmBtn").addEventListener("click", async () => {
+        const action = pendingCloudAction;
+        hideCloudConfirm();
+        if (action === "push") await pushCloud();
+        else if (action === "pull") await pullCloud();
+      });
     });
   </script>
 </body>
